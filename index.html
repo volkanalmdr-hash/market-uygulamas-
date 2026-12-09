@@ -1329,25 +1329,35 @@
         'Kişisel Bakım ve Sağlık'
       ];
 
+      const FRONTEND_CATEGORY_ALIASES = {
+        'fırın & içecek': 'Fırın ve Pastane',
+        'atıştırmalık & soslar': 'Atıştırmalık ve Tatlı',
+        'temizlik & ev bakım': 'Temizlik ve Ev Bakım'
+      };
+
+      function normalizeFrontendCategory(raw) {
+        const clean = String(raw || '').trim();
+        if (!clean) return 'Temel Gıda';
+        return FRONTEND_CATEGORY_ALIASES[clean.toLowerCase()] || clean;
+      }
+
       const AISLE_STYLES = [
-        { keywords: ['meyve', 'sebze', 'manav'], emoji: '🥬', colorHex: '#10B981', pastelBg: '#ECFDF5' },
-        { keywords: ['et', 'tavuk', 'balık', 'şarküteri'], emoji: '🥩', colorHex: '#F43F5E', pastelBg: '#FFF1F2' },
-        { keywords: ['süt', 'kahvaltı', 'peynir', 'yumurta', 'yoğurt'], emoji: '🧀', colorHex: '#0EA5E9', pastelBg: '#F0F9FF' },
-        { keywords: ['temel', 'gıda', 'baklagil', 'makarna', 'pirinç', 'yağ'], emoji: '🌾', colorHex: '#F59E0B', pastelBg: '#FFFBEB' },
-        { keywords: ['fırın', 'pastane', 'ekmek', 'hamur'], emoji: '🥐', colorHex: '#D97706', pastelBg: '#FEF3C7' },
-        { keywords: ['atıştırmalık', 'tatlı', 'çikolata', 'bisküvi', 'kuruyemiş'], emoji: '🍫', colorHex: '#8B5CF6', pastelBg: '#F5F3FF' },
-        { keywords: ['içecek', 'su', 'çay', 'kahve'], emoji: '🥤', colorHex: '#06B6D4', pastelBg: '#ECFEFF' },
-        { keywords: ['dondurulmuş', 'hazır', 'donuk'], emoji: '❄️', colorHex: '#0284C7', pastelBg: '#E0F2FE' },
-        { keywords: ['temizlik', 'ev bakım', 'deterjan', 'kağıt'], emoji: '🏠', colorHex: '#6366F1', pastelBg: '#EEF2FF' },
-        { keywords: ['kişisel bakım', 'sağlık', 'kozmetik', 'şampuan'], emoji: '🧴', colorHex: '#EC4899', pastelBg: '#FDF2F8' }
+        { keywords: ['meyve', 'sebze'], emoji: '🥬', colorHex: '#22C55E', pastelBg: '#ECFDF5' },
+        { keywords: ['et', 'tavuk', 'balık'], emoji: '🥩', colorHex: '#EF4444', pastelBg: '#FEF2F2' },
+        { keywords: ['süt', 'kahvaltı', 'peynir'], emoji: '🧀', colorHex: '#F59E0B', pastelBg: '#FFFBEB' },
+        { keywords: ['temel gıda', 'bakliyat', 'yağ'], emoji: '🌾', colorHex: '#EAB308', pastelBg: '#FEFCE8' },
+        { keywords: ['fırın', 'pastane', 'ekmek'], emoji: '🥐', colorHex: '#D97706', pastelBg: '#FFFBEB' },
+        { keywords: ['atıştırmalık', 'tatlı', 'çikolata'], emoji: '🍫', colorHex: '#EC4899', pastelBg: '#FDF2F8' },
+        { keywords: ['içecek', 'çay', 'kahve', 'su'], emoji: '🥤', colorHex: '#06B6D4', pastelBg: '#ECFEFF' },
+        { keywords: ['dondurulmuş', 'hazır'], emoji: '❄️', colorHex: '#3B82F6', pastelBg: '#EFF6FF' },
+        { keywords: ['temizlik', 'ev bakım'], emoji: '🏠', colorHex: '#6366F1', pastelBg: '#EEF2FF' },
+        { keywords: ['kişisel bakım', 'sağlık'], emoji: '🧴', colorHex: '#A855F7', pastelBg: '#FAF5FF' }
       ];
 
       const FALLBACK_PALETTES = [
         { colorHex: '#10B981', pastelBg: '#ECFDF5' },
         { colorHex: '#0EA5E9', pastelBg: '#F0F9FF' },
         { colorHex: '#8B5CF6', pastelBg: '#F5F3FF' },
-        { colorHex: '#6366F1', pastelBg: '#EEF2FF' },
-        { colorHex: '#EC4899', pastelBg: '#FDF2F8' },
         { colorHex: '#F59E0B', pastelBg: '#FFFBEB' }
       ];
 
@@ -1506,7 +1516,7 @@
           state.items = data.items.map((it, idx) => ({
             id: String(it.id || ('item-' + idx)),
             row: it.row || null,
-            category: String(it.category || 'Temel Gıda').trim(),
+            category: normalizeFrontendCategory(it.category || 'Temel Gıda'),
             name: String(it.name || '').trim(),
             quantity: String(it.quantity || '1 Adet').trim(),
             price: Number(it.price) || 0,
@@ -1515,12 +1525,12 @@
           }));
         }
         if (Array.isArray(data.categories) && data.categories.length > 0) {
-          state.categories = data.categories.slice();
+          state.categories = data.categories.map((c) => normalizeFrontendCategory(c));
         }
         if (Array.isArray(data.catalog)) {
           state.catalog = data.catalog.map((c, idx) => ({
             id: String(c.id || ('cat-' + idx)),
-            category: String(c.category || 'Temel Gıda').trim(),
+            category: normalizeFrontendCategory(c.category || 'Temel Gıda'),
             name: String(c.name || '').trim(),
             weight: String(c.weight || '1 Adet').trim(),
             cheapestMarket: String(c.cheapestMarket || '').trim(),
