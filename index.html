@@ -85,7 +85,7 @@
     .main-content {
       width: 100%;
       flex: 1;
-      padding: 16px 16px 164px;
+      padding: 16px 16px 104px;
     }
 
     @keyframes tabFadeIn {
@@ -95,78 +95,6 @@
 
     .animate-tab {
       animation: tabFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* Dribbble Yüzen Yeşil Sepet Çubuğu */
-    .floating-cart-bar {
-      position: fixed;
-      bottom: calc(74px + env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 38;
-      width: calc(100% - 32px);
-      max-width: 398px;
-      background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
-      color: #FFFFFF;
-      border-radius: 24px;
-      padding: 11px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 14px 30px -6px rgba(22, 163, 74, 0.45);
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .floating-cart-bar:active {
-      transform: translateX(-50%) scale(0.98);
-    }
-
-    .fc-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .fc-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 14px;
-      background: #FFFFFF;
-      color: #15803D;
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .fc-title {
-      margin: 0;
-      font-size: 13px;
-      font-weight: 800;
-      color: #FFFFFF;
-    }
-
-    .fc-sub {
-      margin: 1px 0 0;
-      font-size: 11.5px;
-      color: #DCFCE7;
-      font-weight: 600;
-    }
-
-    .fc-cta {
-      background: rgba(255, 255, 255, 0.22);
-      color: #FFFFFF;
-      border-radius: 14px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
     /* Alt Sabit Gezinme Çubuğu (Dribbble Yuvarlatılmış Beyaz Dock) */
@@ -403,74 +331,70 @@
       color: #15803D;
     }
 
-    /* Sepet İlerleme Çubuğu */
-    .pace-strip {
-      margin-top: 12px;
-      background: rgba(0, 0, 0, 0.12);
-      border-radius: 16px;
-      padding: 8px 12px;
+    /* Yuvarlak Sepete Bak İkon Butonu & Açık Sepet Görünümü */
+    .hero-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
-    .pace-strip-top {
+    .hero-eye-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+      transition: all 0.16s ease;
+    }
+
+    .hero-eye-btn.active {
+      background: #FFFFFF;
+      color: #15803D;
+      border-color: #FFFFFF;
+    }
+
+    .hero-cart-drawer {
+      margin-top: 12px;
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border-radius: 20px;
+      padding: 8px 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-cart-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
-      margin-bottom: 6px;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px solid #F3F4F6;
     }
 
-    .pace-strip-title {
-      color: #FFFFFF;
-      font-weight: 600;
+    .hero-cart-row:last-child {
+      border-bottom: none;
     }
 
-    .pace-strip-tag {
-      font-weight: 800;
-      color: #FEF08A;
-    }
-
-    .pace-track {
-      position: relative;
-      height: 7px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.25);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .pace-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: #FFFFFF;
-      transition: width 0.35s ease;
-    }
-
-    /* Filtre Hapları */
-    .filter-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 12px;
-    }
-
-    .filter-pill {
-      flex: 1;
+    .hero-cart-remove {
       border: none;
-      border-radius: 14px;
-      padding: 8px 4px;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
+      background: #FEF2F2;
+      color: var(--rose-main);
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 800;
       cursor: pointer;
-      transition: all 0.15s ease;
+      flex-shrink: 0;
     }
 
-    .filter-pill.active {
-      background: #FFFFFF;
-      color: #15803D;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-    }
     /* Reyon Kapsülleri (Sığan Çok Satırlı Kapsül Düzeni) */
     .aisle-pills-scroller {
       display: flex;
@@ -1268,18 +1192,6 @@
   <div id="app-shell" class="app-shell">
     <main id="main-content" class="main-content"></main>
 
-    <!-- Yüzen Mini-Sepet Çubuğu -->
-    <div id="floating-cart" class="floating-cart-bar hidden" data-action="go-sepet" role="button" tabindex="0">
-      <div class="fc-left">
-        <span id="fc-count-badge" class="fc-badge num">0</span>
-        <div class="min-w-0">
-          <p id="fc-title" class="fc-title truncate">Sepette 0 Ürün Var</p>
-          <p id="fc-sub" class="fc-sub num">Tahmini: 0 TL</p>
-        </div>
-      </div>
-      <span class="fc-cta">Sepeti Gör →</span>
-    </div>
-
     <!-- Alt 4'lü Sabit Menü -->
     <nav class="bottom-nav" aria-label="Ana Menü">
       <div class="bottom-nav-grid">
@@ -1488,7 +1400,8 @@
         filterMode: loadStorage(STORAGE_KEYS.FILTER, 'ALL'), // ALL | REMAINING | CHECKED
         selectedAislePill: 'ALL',
         items: DEMO_ITEMS.slice(),
-        collapsedAisles: {},
+        expandedAisles: {},
+        isHeroCartOpen: false,
         searchQuery: '',
         kilerCategoryFilter: 'ALL',
         selectedAddCategory: 'Manav & Meyve',
@@ -1707,141 +1620,108 @@
           }
         });
 
-        const remainingCount = totalCount - checkedCount;
+        const remainingCount = Math.max(0, totalCount - checkedCount);
         const pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
-        return { totalCount, checkedCount, remainingCount, estimatedTotal, checkedTotal, pct };
+
+        return { totalCount, checkedCount, remainingCount, pct, estimatedTotal, checkedTotal };
       }
 
-      function updateFloatingCartBar(stats) {
-        const bar = document.getElementById('floating-cart');
-        if (!bar) return;
-
-        if (state.activeTab === 'sepet' || stats.checkedCount === 0) {
-          bar.classList.add('hidden');
-          return;
-        }
-
-        document.getElementById('fc-count-badge').textContent = stats.checkedCount;
-        document.getElementById('fc-title').textContent = 'Sepette ' + stats.checkedCount + ' Ürün Var';
-        document.getElementById('fc-sub').textContent = 'Sepet Tutarı: ' + formatTL(stats.checkedTotal, false);
-        bar.classList.remove('hidden');
-      }
-
-      function renderListeTab() {
-        const frag = createEl('div', 'animate-tab');
+      function renderListeTab(skipAnim) {
+        const frag = createEl('div', skipAnim ? '' : 'animate-tab');
         const stats = computeStats();
-        const allCategories = getAllCategories();
 
         // Üst Başlık
         const header = createEl('header', 'top-header');
         const hLeft = createEl('div', 'header-left');
         hLeft.appendChild(createEl('h1', 'app-title truncate', 'Market Listesi'));
-        hLeft.appendChild(createEl('span', 'v-badge', 'v2.0'));
+        hLeft.appendChild(createEl('span', 'v-badge', 'v2.2'));
 
+        const hRight = createEl('div', 'header-right');
         const syncBtn = createEl('button', 'status-pill');
         syncBtn.type = 'button';
         syncBtn.dataset.action = 'sync-now';
         syncBtn.appendChild(createEl('span', 'status-dot' + (state.isLive ? ' live' : '')));
         syncBtn.appendChild(createEl('span', '', state.isLive ? 'Canlı' : state.syncStatus));
-        hLeft.appendChild(syncBtn);
+        hRight.appendChild(syncBtn);
 
-        const hRight = createEl('div', 'header-right');
         const gearBtn = createEl('button', 'gear-btn', '⚙️');
         gearBtn.type = 'button';
         gearBtn.dataset.action = 'open-settings';
-        gearBtn.setAttribute('aria-label', 'Sheets Bağlantı Ayarları');
+        gearBtn.setAttribute('aria-label', 'Bağlantı Ayarları');
         hRight.appendChild(gearBtn);
 
         header.appendChild(hLeft);
         header.appendChild(hRight);
         frag.appendChild(header);
 
-        // Hero Kart
+        // Hero Kart (Canlı Sepet & Yuvarlak Sepete Bak İkonu)
         const hero = createEl('section', 'hero-card');
+        const checkedItems = state.items.filter((i) => i.checked);
 
         const hTop = createEl('div', 'hero-top-row');
-        hTop.appendChild(createEl('span', 'hero-kicker', 'DRIVE CANLI LİSTE'));
-        hTop.appendChild(createEl('span', 'hero-badge num', stats.checkedCount + ' / ' + stats.totalCount + ' Alındı'));
+        hTop.appendChild(createEl('span', 'hero-kicker', '🛒 ALIŞVERİŞ SEPETİM'));
+        hTop.appendChild(createEl('span', 'hero-badge num', stats.checkedCount + ' / ' + stats.totalCount + ' Eklendi'));
         hero.appendChild(hTop);
 
         const hMain = createEl('div', 'hero-main-row');
         const hLeftBlock = createEl('div', 'min-w-0');
-        hLeftBlock.appendChild(createEl('span', 'hero-sublabel', 'Alınacak Kalan Ürün'));
-        hLeftBlock.appendChild(createEl('div', 'hero-amount num', stats.remainingCount + ' Ürün'));
+        hLeftBlock.appendChild(createEl('span', 'hero-sublabel', 'Sepetteki Ürün'));
+        hLeftBlock.appendChild(createEl('div', 'hero-amount num', stats.checkedCount + ' Ürün'));
         hMain.appendChild(hLeftBlock);
 
+        const hRightGroup = createEl('div', 'hero-right-actions');
         const basketBox = createEl('div', 'today-pill-box');
-        basketBox.appendChild(createEl('span', 'today-pill-label', 'Tahmini Liste'));
-        basketBox.appendChild(createEl('span', 'today-pill-val num', formatTL(stats.estimatedTotal, false)));
-        hMain.appendChild(basketBox);
+        basketBox.appendChild(createEl('span', 'today-pill-label', 'Sepet Tutarı'));
+        basketBox.appendChild(createEl('span', 'today-pill-val num', formatTL(stats.checkedTotal, false)));
+        hRightGroup.appendChild(basketBox);
+
+        const eyeBtn = createEl('button', 'hero-eye-btn' + (state.isHeroCartOpen ? ' active' : ''), state.isHeroCartOpen ? '✕' : '👁️');
+        eyeBtn.type = 'button';
+        eyeBtn.dataset.action = 'toggle-hero-cart';
+        eyeBtn.setAttribute('aria-label', state.isHeroCartOpen ? 'Sepeti Kapat' : 'Sepete Bak');
+        eyeBtn.title = state.isHeroCartOpen ? 'Sepeti Kapat' : 'Sepete Bak';
+        hRightGroup.appendChild(eyeBtn);
+
+        hMain.appendChild(hRightGroup);
         hero.appendChild(hMain);
 
-        // Sepet İlerleme Çubuğu
-        const paceStrip = createEl('div', 'pace-strip');
-        const pTop = createEl('div', 'pace-strip-top');
-        pTop.appendChild(createEl('span', 'pace-strip-title', 'Sepet Tamamlanma Oranı'));
-        pTop.appendChild(createEl('span', 'pace-strip-tag num', '%' + stats.pct));
-        paceStrip.appendChild(pTop);
+        if (state.isHeroCartOpen) {
+          const cartDrawer = createEl('div', 'hero-cart-drawer');
+          if (checkedItems.length === 0) {
+            const emptyMsg = createEl('p', 'page-sub', 'Sepetiniz henüz boş. Kapatıp aşağıdaki reyon çekmecelerinden ürün seçebilirsiniz.');
+            emptyMsg.style.padding = '8px 2px';
+            cartDrawer.appendChild(emptyMsg);
+          } else {
+            checkedItems.forEach((cItem) => {
+              const cRow = createEl('div', 'hero-cart-row');
+              const cInfo = createEl('div', 'min-w-0');
+              cInfo.appendChild(createEl('p', 'item-title truncate', '✓ ' + cItem.name));
+              const subTxt = cItem.quantity + ' · ' + cItem.category + (Number(cItem.price) > 0 ? (' · ' + formatTL(cItem.price, false)) : '');
+              cInfo.appendChild(createEl('p', 'item-note-inline truncate', subTxt));
+              cRow.appendChild(cInfo);
 
-        const pTrack = createEl('div', 'pace-track');
-        const pFill = createEl('div', 'pace-fill');
-        pFill.style.width = stats.pct + '%';
-        pTrack.appendChild(pFill);
-        paceStrip.appendChild(pTrack);
-        hero.appendChild(paceStrip);
+              const remBtn = createEl('button', 'hero-cart-remove', 'Çıkar');
+              remBtn.type = 'button';
+              remBtn.dataset.action = 'toggle-item';
+              remBtn.dataset.itemId = cItem.id;
+              cRow.appendChild(remBtn);
 
-        // Durum Filtre Hapları
-        const pills = createEl('div', 'filter-pills');
-        [
-          { key: 'ALL', label: 'Tümü (' + stats.totalCount + ')' },
-          { key: 'REMAINING', label: 'Kalanlar (' + stats.remainingCount + ')' },
-          { key: 'CHECKED', label: 'Sepette (' + stats.checkedCount + ')' }
-        ].forEach((f) => {
-          const btn = createEl('button', 'filter-pill' + (state.filterMode === f.key ? ' active' : ''), f.label);
-          btn.type = 'button';
-          btn.dataset.action = 'set-filter';
-          btn.dataset.filter = f.key;
-          pills.appendChild(btn);
-        });
-        hero.appendChild(pills);
+              cartDrawer.appendChild(cRow);
+            });
+          }
+          hero.appendChild(cartDrawer);
+        }
+
         frag.appendChild(hero);
 
-        // Yatay Kaydırılabilir Reyon Kapsülleri (Dribbble Aisle Pills)
-        const aisleScroller = createEl('div', 'aisle-pills-scroller');
-
-        const allAisleBtn = createEl('button', 'aisle-pill-btn' + (state.selectedAislePill === 'ALL' ? ' active' : ''));
-        allAisleBtn.type = 'button';
-        allAisleBtn.dataset.action = 'pick-aisle-pill';
-        allAisleBtn.dataset.aisle = 'ALL';
-        allAisleBtn.appendChild(createEl('span', '', '🛒 Tüm Reyonlar'));
-        allAisleBtn.appendChild(createEl('span', 'aisle-pill-count num', allCategories.length));
-        aisleScroller.appendChild(allAisleBtn);
-
-        allCategories.forEach((cat, idx) => {
-          const st = resolveAisleStyle(cat, idx);
-          const remInCat = state.items.filter((i) => i.category === cat && !i.checked).length;
-          const isSel = state.selectedAislePill === cat;
-          const btn = createEl('button', 'aisle-pill-btn' + (isSel ? ' active' : ''));
-          btn.type = 'button';
-          btn.dataset.action = 'pick-aisle-pill';
-          btn.dataset.aisle = cat;
-          btn.appendChild(createEl('span', '', st.emoji + ' ' + cat));
-          btn.appendChild(createEl('span', 'aisle-pill-count num', remInCat));
-          aisleScroller.appendChild(btn);
-        });
-        frag.appendChild(aisleScroller);
-
-        // Filtrelenmiş Ürünler
-        const visibleItems = state.items.filter((it) => {
-          if (state.selectedAislePill !== 'ALL' && it.category !== state.selectedAislePill) return false;
-          if (state.filterMode === 'REMAINING') return !it.checked;
-          if (state.filterMode === 'CHECKED') return it.checked;
-          return true;
-        });
+        // Sepete Bak açıkken aşağıdaki reyon çekmecelerini ekrandan kaldır; kapanınca geri getir
+        if (state.isHeroCartOpen) {
+          return frag;
+        }
 
         const groupsMap = {};
         const groupOrder = [];
-        visibleItems.forEach((item) => {
+        state.items.forEach((item) => {
           const cat = item.category || 'Genel Market';
           if (!groupsMap[cat]) {
             groupsMap[cat] = [];
@@ -1850,21 +1730,10 @@
           groupsMap[cat].push(item);
         });
 
-        const secHead = createEl('div', 'section-header');
-        secHead.appendChild(
-          createEl(
-            'h2',
-            'section-kicker truncate',
-            state.selectedAislePill === 'ALL' ? 'Reyon Bazlı Alışveriş Listesi' : state.selectedAislePill
-          )
-        );
-        secHead.appendChild(createEl('span', 'section-meta num', visibleItems.length + ' Ürün'));
-        frag.appendChild(secHead);
-
         if (groupOrder.length === 0) {
           const emptyCard = createEl('div', 'spendee-card');
           emptyCard.style.padding = '18px';
-          emptyCard.appendChild(createEl('p', 'page-sub', 'Bu filtrede gösterilecek ürün yok. Sağ alttan yeni ürün ekleyebilirsiniz.'));
+          emptyCard.appendChild(createEl('p', 'page-sub', 'Listede ürün yok. Sağ alttan yeni ürün ekleyebilirsiniz.'));
           frag.appendChild(emptyCard);
           return frag;
         }
@@ -1878,7 +1747,7 @@
           const aisleTotal = aisleItems.length;
           const aislePct = aisleTotal > 0 ? Math.round((aisleChecked / aisleTotal) * 100) : 0;
           const aislePriceSum = aisleItems.reduce((s, i) => s + (Number(i.price) || 0), 0);
-          const isCollapsed = Boolean(state.collapsedAisles[catName]);
+          const isCollapsed = !Boolean(state.expandedAisles[catName]);
 
           const card = createEl('section', 'spendee-card');
 
@@ -1905,7 +1774,7 @@
           cLeft.appendChild(tBox);
           top.appendChild(cLeft);
 
-          const rightChevron = (aisleTotal - aisleChecked) + ' kaldı ' + (isCollapsed ? '›' : '▾');
+          const rightChevron = aisleChecked + ' eklendi ' + (isCollapsed ? '›' : '▾');
           top.appendChild(createEl('span', 'cat-limit num', rightChevron));
           headBtn.appendChild(top);
 
@@ -1920,9 +1789,8 @@
 
           if (!isCollapsed) {
             const drawer = createEl('div', 'items-drawer');
-            const sortedItems = aisleItems.slice().sort((a, b) => Number(a.checked) - Number(b.checked));
 
-            sortedItems.forEach((item) => {
+            aisleItems.forEach((item) => {
               const row = createEl('div', 'market-item-row' + (item.checked ? ' is-checked' : ''));
 
               const checkBtn = createEl('button', 'item-check-area');
@@ -1992,8 +1860,8 @@
         return frag;
       }
 
-      function renderKilerTab() {
-        const frag = createEl('div', 'animate-tab');
+      function renderKilerTab(skipAnim) {
+        const frag = createEl('div', skipAnim ? '' : 'animate-tab');
         const q = (state.searchQuery || '').trim().toLowerCase();
         const cats = getAllCategories();
 
@@ -2094,8 +1962,8 @@
         return frag;
       }
 
-      function renderSepetTab() {
-        const frag = createEl('div', 'animate-tab');
+      function renderSepetTab(skipAnim) {
+        const frag = createEl('div', skipAnim ? '' : 'animate-tab');
         const stats = computeStats();
         const checkedItems = state.items.filter((i) => i.checked);
 
@@ -2161,17 +2029,18 @@
         return frag;
       }
 
-      function renderApp() {
+      function renderApp(skipAnim) {
         const main = document.getElementById('main-content');
         if (!main) return;
+        const prevScrollY = window.scrollY;
         main.textContent = '';
 
         if (state.activeTab === 'kiler') {
-          main.appendChild(renderKilerTab());
+          main.appendChild(renderKilerTab(skipAnim));
         } else if (state.activeTab === 'sepet') {
-          main.appendChild(renderSepetTab());
+          main.appendChild(renderSepetTab(skipAnim));
         } else {
-          main.appendChild(renderListeTab());
+          main.appendChild(renderListeTab(skipAnim));
         }
 
         ['liste', 'kiler', 'sepet'].forEach((t) => {
@@ -2179,7 +2048,9 @@
           if (btn) btn.classList.toggle('active', state.activeTab === t);
         });
 
-        updateFloatingCartBar(computeStats());
+        if (skipAnim) {
+          window.scrollTo(0, prevScrollY);
+        }
       }
 
       function openModal(id) {
@@ -2263,7 +2134,7 @@
         item.checked = nextChecked;
         state.lastToggledItem = { id: item.id, prevChecked: !nextChecked };
         saveCache();
-        renderApp();
+        renderApp(true);
         showToast(nextChecked ? ('✓ ' + item.name + ' sepete eklendi') : (item.name + ' listeye geri alındı'), true);
 
         if (!state.apiUrl || !state.apiSecret) return;
@@ -2272,7 +2143,7 @@
           await api('toggle_item', { id: item.id, row: item.row, checked: nextChecked });
         } catch (err) {
           item.checked = !nextChecked;
-          renderApp();
+          renderApp(true);
           showToast('Sunucu hatası: ' + err.message, false);
         }
       }
@@ -2300,7 +2171,7 @@
         item.quantity = nextQty;
         item.price = nextPrice;
         saveCache();
-        renderApp();
+        renderApp(true);
 
         if (!state.apiUrl || !state.apiSecret) return;
 
@@ -2314,7 +2185,7 @@
         } catch (err) {
           item.quantity = prevQty;
           item.price = prevPrice;
-          renderApp();
+          renderApp(true);
           showToast('Miktar güncellenemedi: ' + err.message, false);
         }
       }
@@ -2477,14 +2348,17 @@
         } else if (action === 'set-filter') {
           state.filterMode = target.dataset.filter || 'ALL';
           saveStorage(STORAGE_KEYS.FILTER, state.filterMode);
-          renderApp();
+          renderApp(true);
         } else if (action === 'pick-aisle-pill') {
           state.selectedAislePill = target.dataset.aisle || 'ALL';
-          renderApp();
+          renderApp(true);
         } else if (action === 'toggle-aisle') {
           const aisle = target.dataset.aisle;
-          state.collapsedAisles[aisle] = !state.collapsedAisles[aisle];
-          renderApp();
+          state.expandedAisles[aisle] = !state.expandedAisles[aisle];
+          renderApp(true);
+        } else if (action === 'toggle-hero-cart') {
+          state.isHeroCartOpen = !state.isHeroCartOpen;
+          renderApp(true);
         } else if (action === 'toggle-item') {
           handleToggleItem(target.dataset.itemId);
         } else if (action === 'step-qty') {
