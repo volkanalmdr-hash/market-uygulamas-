@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Market Listesi" />
-  <title>Market Listesi — Mobil Kokpit v2.4</title>
+  <title>Market Listesi — Mobil Kokpit v2.6</title>
   <link id="pwa-manifest" rel="manifest" />
   <link id="pwa-apple-icon" rel="apple-touch-icon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1209,7 +1209,7 @@
       <div class="modal-header">
         <div>
           <h3 class="modal-title">Listeye Ürün Ekle</h3>
-          <p class="modal-sub">📍 İstanbul Kayaşehir · Market Fiyatı canlı arama açık</p>
+          <p class="modal-sub">📍 İstanbul Kayaşehir · MFOTR kategorileri ve fiyatları</p>
         </div>
         <button type="button" data-action="close-modal" data-modal="add-modal" class="icon-close-btn" aria-label="Kapat">✕</button>
       </div>
@@ -1242,7 +1242,7 @@
         </div>
 
         <div class="form-group">
-          <span class="form-label">Reyon / Kategori Seç</span>
+          <span class="form-label">MFOTR Reyon / Kategori Seç</span>
           <div id="add-category-grid" class="cat-select-grid"></div>
         </div>
 
@@ -1257,7 +1257,7 @@
       <div class="modal-header">
         <div class="min-w-0">
           <h3 id="edit-modal-title" class="modal-title truncate">Ürünü Düzenle</h3>
-          <p id="edit-modal-sub" class="modal-sub">Miktar, fiyat veya reyon güncelleyin</p>
+          <p id="edit-modal-sub" class="modal-sub">Miktar, fiyat veya MFOTR reyonu güncelleyin</p>
         </div>
         <button type="button" data-action="close-modal" data-modal="edit-modal" class="icon-close-btn" aria-label="Kapat">✕</button>
       </div>
@@ -1280,7 +1280,7 @@
         </div>
 
         <div class="form-group">
-          <span class="form-label">Reyon</span>
+          <span class="form-label">MFOTR Reyon</span>
           <div id="edit-category-grid" class="cat-select-grid"></div>
         </div>
 
@@ -1309,42 +1309,37 @@
       const DEMO_ITEMS = [
         { id: 'demo-1', category: 'Meyve ve Sebze', name: 'Domates', quantity: '2 Kg', price: 90, checked: false, note: '' },
         { id: 'demo-2', category: 'Meyve ve Sebze', name: 'Muz', quantity: '1 Kg', price: 75, checked: false, note: '' },
-        { id: 'demo-3', category: 'Süt ve Peynir', name: 'Günlük Süt', quantity: '2 Litre', price: 84, checked: true, note: '' },
-        { id: 'demo-4', category: 'Süt ve Peynir', name: 'Gezen Tavuk Yumurtası', quantity: '15 Adet', price: 115, checked: false, note: '' },
-        { id: 'demo-5', category: 'Tahıl ve Baklagiller', name: 'Zeytinyağı', quantity: '1 Lt', price: 340, checked: false, note: '' },
-        { id: 'demo-6', category: 'Ev halkı', name: 'Bulaşık Makinesi Tableti', quantity: '1 Paket', price: 260, checked: false, note: '' }
+        { id: 'demo-3', category: 'Süt Ürünleri ve Kahvaltılık', name: 'Günlük Süt', quantity: '2 Litre', price: 84, checked: true, note: '' },
+        { id: 'demo-4', category: 'Süt Ürünleri ve Kahvaltılık', name: 'Gezen Tavuk Yumurtası', quantity: '15 Adet', price: 115, checked: false, note: '' },
+        { id: 'demo-5', category: 'Temel Gıda', name: 'Zeytinyağı', quantity: '1 Lt', price: 340, checked: false, note: '' },
+        { id: 'demo-6', category: 'Temizlik ve Ev Bakım', name: 'Bulaşık Makinesi Tableti', quantity: '1 Paket', price: 260, checked: false, note: '' }
       ];
 
+      // marketfiyati.org.tr (MFOTR) Resmi 10 Ana Kategorisi
       const DEFAULT_CATEGORIES = [
         'Meyve ve Sebze',
-        'Hamur İşleri',
-        'Süt ve Peynir',
-        'Et ve Balık',
-        'Malzemeler ve Baharatlar',
-        'Dondurulmuş ve Hazır Gıda',
-        'Tahıl ve Baklagiller',
+        'Et, Tavuk ve Balık',
+        'Süt Ürünleri ve Kahvaltılık',
+        'Temel Gıda',
+        'Fırın ve Pastane',
         'Atıştırmalık ve Tatlı',
-        'İçecekler',
-        'Ev halkı',
-        'Bakım ve Sağlık',
-        'Evcil Hayvan',
-        'Baumarkt & Garten'
+        'İçecek',
+        'Dondurulmuş ve Hazır Gıda',
+        'Temizlik ve Ev Bakım',
+        'Kişisel Bakım ve Sağlık'
       ];
 
       const AISLE_STYLES = [
-        { keywords: ['meyve', 'sebze', 'manav', 'yeşillik'], emoji: '🥬', colorHex: '#10B981', pastelBg: '#ECFDF5' },
-        { keywords: ['hamur', 'fırın', 'ekmek', 'unlu', 'pastane'], emoji: '🥐', colorHex: '#D97706', pastelBg: '#FEF3C7' },
-        { keywords: ['süt', 'peynir', 'kahvaltı', 'yumurta', 'yoğurt'], emoji: '🧀', colorHex: '#0EA5E9', pastelBg: '#F0F9FF' },
-        { keywords: ['et', 'balık', 'tavuk', 'şarküteri', 'kasap'], emoji: '🥩', colorHex: '#F43F5E', pastelBg: '#FFF1F2' },
-        { keywords: ['malzeme', 'baharat', 'sos', 'yağ'], emoji: '🧂', colorHex: '#EA580C', pastelBg: '#FFF7ED' },
-        { keywords: ['dondurulmuş', 'hazır', 'donuk'], emoji: '❄️', colorHex: '#0284C7', pastelBg: '#E0F2FE' },
-        { keywords: ['tahıl', 'baklagil', 'temel', 'gıda', 'makarna', 'pirinç'], emoji: '🌾', colorHex: '#F59E0B', pastelBg: '#FFFBEB' },
+        { keywords: ['meyve', 'sebze', 'manav'], emoji: '🥬', colorHex: '#10B981', pastelBg: '#ECFDF5' },
+        { keywords: ['et', 'tavuk', 'balık', 'şarküteri'], emoji: '🥩', colorHex: '#F43F5E', pastelBg: '#FFF1F2' },
+        { keywords: ['süt', 'kahvaltı', 'peynir', 'yumurta', 'yoğurt'], emoji: '🧀', colorHex: '#0EA5E9', pastelBg: '#F0F9FF' },
+        { keywords: ['temel', 'gıda', 'baklagil', 'makarna', 'pirinç', 'yağ'], emoji: '🌾', colorHex: '#F59E0B', pastelBg: '#FFFBEB' },
+        { keywords: ['fırın', 'pastane', 'ekmek', 'hamur'], emoji: '🥐', colorHex: '#D97706', pastelBg: '#FEF3C7' },
         { keywords: ['atıştırmalık', 'tatlı', 'çikolata', 'bisküvi', 'kuruyemiş'], emoji: '🍫', colorHex: '#8B5CF6', pastelBg: '#F5F3FF' },
-        { keywords: ['içecek', 'su', 'çay', 'kahve', 'meyve suyu'], emoji: '🥤', colorHex: '#06B6D4', pastelBg: '#ECFEFF' },
-        { keywords: ['ev halkı', 'temizlik', 'deterjan', 'ev', 'kağıt'], emoji: '🏠', colorHex: '#6366F1', pastelBg: '#EEF2FF' },
-        { keywords: ['bakım', 'sağlık', 'kozmetik', 'kişisel', 'bebek'], emoji: '🧴', colorHex: '#EC4899', pastelBg: '#FDF2F8' },
-        { keywords: ['evcil', 'hayvan', 'kedi', 'köpek', 'mama'], emoji: '🐾', colorHex: '#A855F7', pastelBg: '#FAF5FF' },
-        { keywords: ['baumarkt', 'garten', 'bahçe', 'hırdavat', 'yapı'], emoji: '🌱', colorHex: '#16A34A', pastelBg: '#DCFCE7' }
+        { keywords: ['içecek', 'su', 'çay', 'kahve'], emoji: '🥤', colorHex: '#06B6D4', pastelBg: '#ECFEFF' },
+        { keywords: ['dondurulmuş', 'hazır', 'donuk'], emoji: '❄️', colorHex: '#0284C7', pastelBg: '#E0F2FE' },
+        { keywords: ['temizlik', 'ev bakım', 'deterjan', 'kağıt'], emoji: '🏠', colorHex: '#6366F1', pastelBg: '#EEF2FF' },
+        { keywords: ['kişisel bakım', 'sağlık', 'kozmetik', 'şampuan'], emoji: '🧴', colorHex: '#EC4899', pastelBg: '#FDF2F8' }
       ];
 
       const FALLBACK_PALETTES = [
@@ -1511,7 +1506,7 @@
           state.items = data.items.map((it, idx) => ({
             id: String(it.id || ('item-' + idx)),
             row: it.row || null,
-            category: String(it.category || 'Genel Market').trim(),
+            category: String(it.category || 'Temel Gıda').trim(),
             name: String(it.name || '').trim(),
             quantity: String(it.quantity || '1 Adet').trim(),
             price: Number(it.price) || 0,
@@ -1525,7 +1520,7 @@
         if (Array.isArray(data.catalog)) {
           state.catalog = data.catalog.map((c, idx) => ({
             id: String(c.id || ('cat-' + idx)),
-            category: String(c.category || 'Genel Market').trim(),
+            category: String(c.category || 'Temel Gıda').trim(),
             name: String(c.name || '').trim(),
             weight: String(c.weight || '1 Adet').trim(),
             cheapestMarket: String(c.cheapestMarket || '').trim(),
@@ -1639,7 +1634,7 @@
         const header = createEl('header', 'top-header');
         const hLeft = createEl('div', 'header-left');
         hLeft.appendChild(createEl('h1', 'app-title truncate', 'Market Listesi'));
-        hLeft.appendChild(createEl('span', 'v-badge', 'v2.4'));
+        hLeft.appendChild(createEl('span', 'v-badge', 'MFOTR'));
         header.appendChild(hLeft);
 
         const hRight = createEl('div', 'header-right');
@@ -1686,7 +1681,7 @@
         if (isCartOpen) {
           const cartDrawer = createEl('div', 'hero-cart-drawer');
           if (checkedItems.length === 0) {
-            const emptyMsg = createEl('p', 'cat-sub', 'Sepetiniz henüz boş. Sepeti kapatıp reyon çekmecelerinden ürün ekleyebilirsiniz.');
+            const emptyMsg = createEl('p', 'cat-sub', 'Sepetiniz henüz boş. Sepeti kapatıp MFOTR reyon çekmecelerinden ürün ekleyebilirsiniz.');
             emptyMsg.style.padding = '8px 0';
             cartDrawer.appendChild(emptyMsg);
           } else {
@@ -1730,7 +1725,7 @@
         });
 
         state.items.forEach((it) => {
-          const cat = it.category || 'Genel Market';
+          const cat = it.category || 'Temel Gıda';
           if (!groups[cat]) {
             groups[cat] = [];
             groupOrder.push(cat);
@@ -1872,7 +1867,7 @@
         const header = createEl('header', 'defter-header');
         const left = createEl('div', '');
         left.appendChild(createEl('h1', 'page-title', 'Kiler & Hızlı Arama'));
-        left.appendChild(createEl('p', 'page-sub', 'Kartlara dokunarak sepete ekleyin veya düzenleyin'));
+        left.appendChild(createEl('p', 'page-sub', 'MFOTR kategorilerine göre hızlı seçim'));
         header.appendChild(left);
         header.appendChild(createEl('span', 'count-pill num', filtered.length + ' Ürün'));
         frag.appendChild(header);
@@ -1880,7 +1875,7 @@
         const search = createEl('input', 'search-input');
         search.type = 'search';
         search.value = state.searchQuery;
-        search.placeholder = 'Listende veya Kayaşehir kataloğunda ara...';
+        search.placeholder = 'Listende veya Kayaşehir MFOTR kataloğunda ara...';
         search.dataset.action = 'search-items';
         frag.appendChild(search);
 
@@ -1938,14 +1933,14 @@
           catSec.style.marginTop = '18px';
           const cHeader = createEl('div', 'defter-header');
           const cLeft = createEl('div', '');
-          cLeft.appendChild(createEl('h2', 'modal-title', '📦 Kayaşehir Ürün Kataloğu (Drive)'));
-          cLeft.appendChild(createEl('p', 'page-sub', '0 ms anında arama · Dokunarak listene ekle'));
+          cLeft.appendChild(createEl('h2', 'modal-title', '📦 Kayaşehir MFOTR Kataloğu'));
+          cLeft.appendChild(createEl('p', 'page-sub', '0 ms yerel katalog · Dokunarak listene ekle'));
           cHeader.appendChild(cLeft);
           cHeader.appendChild(createEl('span', 'count-pill num', catalogMatches.length + ' Katalog'));
           catSec.appendChild(cHeader);
 
           const cGrid = createEl('div', 'kiler-grid');
-          catalogMatches.slice(0, 40).forEach((catIt, idx) => {
+          catalogMatches.slice(0, 50).forEach((catIt, idx) => {
             const style = getAisleStyle(catIt.category, idx);
             const card = createEl('article', 'kiler-card');
 
@@ -1994,7 +1989,7 @@
         const header = createEl('header', 'defter-header');
         const left = createEl('div', '');
         left.appendChild(createEl('h1', 'page-title', 'Sepet & Bütçe Özeti'));
-        left.appendChild(createEl('p', 'page-sub', '📍 İstanbul Kayaşehir · Kasa öncesi durum'));
+        left.appendChild(createEl('p', 'page-sub', '📍 İstanbul Kayaşehir · MFOTR Uyumlu'));
         header.appendChild(left);
         header.appendChild(createEl('span', 'count-pill num', '%' + stats.pct + ' Tamam'));
         frag.appendChild(header);
@@ -2061,14 +2056,14 @@
 
         const etlBox = createEl('section', 'summary-box');
         const eHead = createEl('div', 'summary-head');
-        eHead.appendChild(createEl('h2', 'summary-head-title', '🗄️ Drive Katalog & Fiyat Senkronu'));
+        eHead.appendChild(createEl('h2', 'summary-head-title', '🗄️ Drive MFOTR Katalog & Fiyat'));
         eHead.appendChild(createEl('span', 'summary-period-badge num', (state.catalog || []).length + ' Katalog Ürünü'));
         etlBox.appendChild(eHead);
 
         const eRow1 = createEl('div', 'summary-row');
         const eInfo1 = createEl('div', 'min-w-0');
-        eInfo1.appendChild(createEl('p', 'item-title', '1. Kayaşehir Kataloğunu Drive\'a Çek'));
-        eInfo1.appendChild(createEl('p', 'cat-sub', '13 kategorinin gerçek market ürünlerini tek seferde indirir'));
+        eInfo1.appendChild(createEl('p', 'item-title', '1. MFOTR Kataloğunu Drive\'a Çek'));
+        eInfo1.appendChild(createEl('p', 'cat-sub', '10 resmi MFOTR ana kategorisiyle kataloğu doldurur'));
         const pullCatBtn = createEl('button', 'chip-btn', state.isSyncingCatalog ? 'Çekiliyor...' : '📥 Kataloğu Çek');
         pullCatBtn.type = 'button';
         pullCatBtn.dataset.action = 'sync-catalog-now';
@@ -2267,14 +2262,14 @@
         }
         state.isSyncingCatalog = true;
         renderApp(true);
-        showToast('Kayaşehir ürünleri Drive\'a çekiliyor (~15 sn)...', false);
+        showToast('MFOTR Kataloğu Drive\'a çekiliyor...', false);
         try {
           const data = await api('sync_catalog', {});
           if (data && Array.isArray(data.catalog)) {
             state.catalog = data.catalog;
             persistCache();
           }
-          showToast((data && data.catalogCount ? data.catalogCount : 0) + ' ürün Drive kataloğuna kaydedildi!', false);
+          showToast((data && data.catalogCount ? data.catalogCount : 0) + ' ürün MFOTR kategorileriyle kaydedildi!', false);
         } catch (err) {
           showToast(err.message, false);
         } finally {
