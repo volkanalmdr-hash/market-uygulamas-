@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Market Listesi" />
-  <title>Market Listesi — Mobil Kokpit v2.3</title>
+  <title>Market Listesi — Mobil Kokpit v2.4</title>
   <link id="pwa-manifest" rel="manifest" />
   <link id="pwa-apple-icon" rel="apple-touch-icon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1405,6 +1405,7 @@
         heroCartOpen: false,
         searchQuery: '',
         items: DEMO_ITEMS.slice(),
+        catalog: [],
         categories: DEFAULT_CATEGORIES.slice(),
         expandedAisles: {},
         selectedAddCategory: DEFAULT_CATEGORIES[0],
@@ -1413,6 +1414,8 @@
         confirmDeleteItemId: null,
         lastActionUndo: null,
         isSubmitting: false,
+        isSyncingCatalog: false,
+        isRefreshingPrices: false,
         isLive: false,
         syncStatus: 'Örnek Mod',
         mfResults: [],
@@ -1519,6 +1522,17 @@
         if (Array.isArray(data.categories) && data.categories.length > 0) {
           state.categories = data.categories.slice();
         }
+        if (Array.isArray(data.catalog)) {
+          state.catalog = data.catalog.map((c, idx) => ({
+            id: String(c.id || ('cat-' + idx)),
+            category: String(c.category || 'Genel Market').trim(),
+            name: String(c.name || '').trim(),
+            weight: String(c.weight || '1 Adet').trim(),
+            cheapestMarket: String(c.cheapestMarket || '').trim(),
+            price: Number(c.price) || 0,
+            updatedAt: String(c.updatedAt || '')
+          }));
+        }
       }
 
       function hydrateFromCache() {
@@ -1536,7 +1550,8 @@
         if (!state.apiUrl || !state.apiSecret) return;
         saveSnapshotCache({
           categories: state.categories,
-          items: state.items
+          items: state.items,
+          catalog: state.catalog
         });
       }
 
@@ -1624,7 +1639,7 @@
         const header = createEl('header', 'top-header');
         const hLeft = createEl('div', 'header-left');
         hLeft.appendChild(createEl('h1', 'app-title truncate', 'Market Listesi'));
-        hLeft.appendChild(createEl('span', 'v-badge', 'v2.3'));
+        hLeft.appendChild(createEl('span', 'v-badge', 'v2.4'));
         header.appendChild(hLeft);
 
         const hRight = createEl('div', 'header-right');
@@ -1865,9 +1880,16 @@
         const search = createEl('input', 'search-input');
         search.type = 'search';
         search.value = state.searchQuery;
-        search.placeholder = 'Ürün veya reyon ara (Süt, Domates, Zeytinyağı...)';
+        search.placeholder = 'Listende veya Kayaşehir kataloğunda ara...';
         search.dataset.action = 'search-items';
         frag.appendChild(search);
+
+        const catalogMatches = (state.catalog || []).filter((c) => {
+          const alreadyInList = state.items.some((it) => it.name.toLowerCase() === c.name.toLowerCase());
+          if (alreadyInList) return false;
+          if (!q) return true;
+          return c.name.toLowerCase().includes(q) || c.category.toLowerCase().includes(q) || c.cheapestMarket.toLowerCase().includes(q);
+        });
 
         const grid = createEl('div', 'kiler-grid');
         filtered.forEach((it, idx) => {
@@ -1910,6 +1932,58 @@
         });
 
         frag.appendChild(grid);
+
+        if (catalogMatches.length > 0) {
+          const catSec = createEl('div', '');
+          catSec.style.marginTop = '18px';
+          const cHeader = createEl('div', 'defter-header');
+          const cLeft = createEl('div', '');
+          cLeft.appendChild(createEl('h2', 'modal-title', '📦 Kayaşehir Ürün Kataloğu (Drive)'));
+          cLeft.appendChild(createEl('p', 'page-sub', '0 ms anında arama · Dokunarak listene ekle'));
+          cHeader.appendChild(cLeft);
+          cHeader.appendChild(createEl('span', 'count-pill num', catalogMatches.length + ' Katalog'));
+          catSec.appendChild(cHeader);
+
+          const cGrid = createEl('div', 'kiler-grid');
+          catalogMatches.slice(0, 40).forEach((catIt, idx) => {
+            const style = getAisleStyle(catIt.category, idx);
+            const card = createEl('article', 'kiler-card');
+
+            const top = createEl('div', 'kiler-card-top');
+            const emojiBox = createEl('div', 'kiler-emoji-box', style.emoji);
+            emojiBox.style.backgroundColor = style.pastelBg;
+            top.appendChild(emojiBox);
+            if (catIt.cheapestMarket) {
+              top.appendChild(createEl('span', 'mf-market-badge', catIt.cheapestMarket));
+            }
+            card.appendChild(top);
+
+            const body = createEl('div', '');
+            body.appendChild(createEl('h3', 'kiler-title', catIt.name));
+            body.appendChild(createEl('p', 'kiler-cat-tag truncate', catIt.category));
+            card.appendChild(body);
+
+            const foot = createEl('div', 'kiler-card-foot');
+            const priceCol = createEl('div', 'min-w-0');
+            priceCol.appendChild(createEl('span', 'kiler-price num', catIt.price > 0 ? formatTL(catIt.price, true) : catIt.weight));
+            if (catIt.price > 0) {
+              priceCol.appendChild(createEl('span', 'kiler-qty truncate', catIt.weight));
+            }
+            foot.appendChild(priceCol);
+
+            const addCatBtn = createEl('button', 'kiler-toggle-circle', '+');
+            addCatBtn.type = 'button';
+            addCatBtn.dataset.action = 'add-from-catalog';
+            addCatBtn.dataset.catalogId = catIt.id;
+            foot.appendChild(addCatBtn);
+
+            card.appendChild(foot);
+            cGrid.appendChild(card);
+          });
+          catSec.appendChild(cGrid);
+          frag.appendChild(catSec);
+        }
+
         return frag;
       }
 
@@ -1984,6 +2058,36 @@
         }
 
         frag.appendChild(compBox);
+
+        const etlBox = createEl('section', 'summary-box');
+        const eHead = createEl('div', 'summary-head');
+        eHead.appendChild(createEl('h2', 'summary-head-title', '🗄️ Drive Katalog & Fiyat Senkronu'));
+        eHead.appendChild(createEl('span', 'summary-period-badge num', (state.catalog || []).length + ' Katalog Ürünü'));
+        etlBox.appendChild(eHead);
+
+        const eRow1 = createEl('div', 'summary-row');
+        const eInfo1 = createEl('div', 'min-w-0');
+        eInfo1.appendChild(createEl('p', 'item-title', '1. Kayaşehir Kataloğunu Drive\'a Çek'));
+        eInfo1.appendChild(createEl('p', 'cat-sub', '13 kategorinin gerçek market ürünlerini tek seferde indirir'));
+        const pullCatBtn = createEl('button', 'chip-btn', state.isSyncingCatalog ? 'Çekiliyor...' : '📥 Kataloğu Çek');
+        pullCatBtn.type = 'button';
+        pullCatBtn.dataset.action = 'sync-catalog-now';
+        eRow1.appendChild(eInfo1);
+        eRow1.appendChild(pullCatBtn);
+        etlBox.appendChild(eRow1);
+
+        const eRow2 = createEl('div', 'summary-row');
+        const eInfo2 = createEl('div', 'min-w-0');
+        eInfo2.appendChild(createEl('p', 'item-title', '2. Sadece Fiyatları Güncelle'));
+        eInfo2.appendChild(createEl('p', 'cat-sub', 'Listenizdeki ve katalogdaki ürünlerin güncel TL fiyatını yeniler'));
+        const refPriceBtn = createEl('button', 'chip-btn', state.isRefreshingPrices ? 'Güncelleniyor...' : '🔄 Fiyatları Güncelle');
+        refPriceBtn.type = 'button';
+        refPriceBtn.dataset.action = 'refresh-prices-now';
+        eRow2.appendChild(eInfo2);
+        eRow2.appendChild(refPriceBtn);
+        etlBox.appendChild(eRow2);
+
+        frag.appendChild(etlBox);
 
         if (stats.checkedCount > 0) {
           const resetBtn = createEl('button', 'btn-primary', '✓ Alışverişi Tamamla (Sepetteki ' + stats.checkedCount + ' İşareti Sıfırla)');
@@ -2152,6 +2256,100 @@
         } finally {
           state.basketComparing = false;
           renderApp(true);
+        }
+      }
+
+      async function handleSyncCatalogNow() {
+        if (state.isSyncingCatalog) return;
+        if (!state.apiUrl || !state.apiSecret) {
+          showToast('Önce ⚙️ Drive bağlantısını kaydedin.', false);
+          return;
+        }
+        state.isSyncingCatalog = true;
+        renderApp(true);
+        showToast('Kayaşehir ürünleri Drive\'a çekiliyor (~15 sn)...', false);
+        try {
+          const data = await api('sync_catalog', {});
+          if (data && Array.isArray(data.catalog)) {
+            state.catalog = data.catalog;
+            persistCache();
+          }
+          showToast((data && data.catalogCount ? data.catalogCount : 0) + ' ürün Drive kataloğuna kaydedildi!', false);
+        } catch (err) {
+          showToast(err.message, false);
+        } finally {
+          state.isSyncingCatalog = false;
+          renderApp(true);
+        }
+      }
+
+      async function handleRefreshPricesNow() {
+        if (state.isRefreshingPrices) return;
+        if (!state.apiUrl || !state.apiSecret) {
+          showToast('Önce ⚙️ Drive bağlantısını kaydedin.', false);
+          return;
+        }
+        state.isRefreshingPrices = true;
+        renderApp(true);
+        showToast('Kayaşehir fiyatları güncelleniyor...', false);
+        try {
+          const data = await api('refresh_prices', {});
+          if (data && data.snapshot) {
+            applySnapshot(data.snapshot);
+            saveSnapshotCache(data.snapshot);
+          }
+          const totalUpd = (data && data.updatedListCount ? data.updatedListCount : 0) + (data && data.updatedCatalogCount ? data.updatedCatalogCount : 0);
+          showToast(totalUpd + ' ürünün Kayaşehir fiyatı güncellendi!', false);
+        } catch (err) {
+          showToast(err.message, false);
+        } finally {
+          state.isRefreshingPrices = false;
+          renderApp(true);
+        }
+      }
+
+      async function handleAddFromCatalog(catalogId) {
+        const catIt = (state.catalog || []).find((c) => c.id === catalogId);
+        if (!catIt) return;
+
+        if (!state.apiUrl || !state.apiSecret) {
+          state.items.unshift({
+            id: 'demo-' + Date.now(),
+            category: catIt.category,
+            name: catIt.name,
+            quantity: catIt.weight || '1 Adet',
+            price: catIt.price || 0,
+            checked: false,
+            note: catIt.cheapestMarket || ''
+          });
+          renderApp(true);
+          showToast('"' + catIt.name + '" listeye eklendi', false);
+          return;
+        }
+
+        try {
+          const res = await api('add_item', {
+            name: catIt.name,
+            category: catIt.category,
+            quantity: catIt.weight || '1 Adet',
+            price: catIt.price || 0,
+            note: catIt.cheapestMarket || ''
+          });
+          state.items.unshift({
+            id: res.id || ('row-' + Date.now()),
+            row: res.row || null,
+            category: res.category || catIt.category,
+            name: res.name || catIt.name,
+            quantity: res.quantity || catIt.weight || '1 Adet',
+            price: Number(res.price) || catIt.price || 0,
+            checked: false,
+            note: res.note || catIt.cheapestMarket || ''
+          });
+          persistCache();
+          renderApp(true);
+          showToast('"' + catIt.name + '" listeye eklendi', false);
+        } catch (err) {
+          showToast(err.message, false);
         }
       }
 
@@ -2488,6 +2686,12 @@
           handleDeleteItem();
         } else if (action === 'compare-basket-now') {
           handleCompareBasket();
+        } else if (action === 'sync-catalog-now') {
+          handleSyncCatalogNow();
+        } else if (action === 'refresh-prices-now') {
+          handleRefreshPricesNow();
+        } else if (action === 'add-from-catalog') {
+          handleAddFromCatalog(target.dataset.catalogId);
         } else if (action === 'reset-checked') {
           handleResetChecked();
         } else if (action === 'undo-last') {
