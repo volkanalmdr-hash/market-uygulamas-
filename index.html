@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Market Listesi" />
-  <title>Market Listesi — Mobil Kokpit v2.1</title>
+  <title>Market Listesi — Mobil Kokpit v2.3</title>
   <link id="pwa-manifest" rel="manifest" />
   <link id="pwa-apple-icon" rel="apple-touch-icon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,7 +71,6 @@
       letter-spacing: -0.02em;
     }
 
-    /* Mobil Kabuk */
     .app-shell {
       margin: 0 auto;
       min-height: 100dvh;
@@ -97,7 +96,6 @@
       animation: tabFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Alt Sabit Gezinme Çubuğu (Dribbble Yuvarlatılmış Beyaz Dock) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -160,7 +158,6 @@
       margin-bottom: 2px;
     }
 
-    /* Üst Başlık */
     .top-header {
       display: flex;
       align-items: center;
@@ -236,7 +233,6 @@
       flex-shrink: 0;
     }
 
-    /* Dribbble Taze Yeşil Promo / Özet Banner Kartı */
     .hero-card {
       position: relative;
       overflow: hidden;
@@ -308,30 +304,6 @@
       margin-top: 2px;
     }
 
-    .today-pill-box {
-      background: #FFFFFF;
-      border-radius: 18px;
-      padding: 8px 13px;
-      text-align: right;
-      flex-shrink: 0;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
-    }
-
-    .today-pill-label {
-      display: block;
-      font-size: 10px;
-      font-weight: 700;
-      color: #6B7280;
-    }
-
-    .today-pill-val {
-      display: block;
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #15803D;
-    }
-
-    /* Yuvarlak Sepete Bak İkon Butonu & Açık Sepet Görünümü */
     .hero-right-actions {
       display: flex;
       align-items: center;
@@ -395,82 +367,6 @@
       flex-shrink: 0;
     }
 
-    /* Reyon Kapsülleri (Sığan Çok Satırlı Kapsül Düzeni) */
-    .aisle-pills-scroller {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      padding: 2px 0 12px;
-      width: 100%;
-    }
-
-    .aisle-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      border: none;
-      background: #FFFFFF;
-      color: #374151;
-      border-radius: 14px;
-      padding: 6px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      max-width: 100%;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(17, 24, 39, 0.04);
-      transition: all 0.16s ease;
-    }
-
-    .aisle-pill-btn > span:first-child {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .aisle-pill-btn.active {
-      background: var(--brand-green);
-      color: #FFFFFF;
-      box-shadow: 0 6px 14px -4px rgba(22, 163, 74, 0.42);
-    }
-
-    .aisle-pill-count {
-      background: var(--bg-soft);
-      color: #374151;
-      border-radius: 999px;
-      padding: 1px 6px;
-      font-size: 10.5px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .aisle-pill-btn.active .aisle-pill-count {
-      background: rgba(255, 255, 255, 0.25);
-      color: #FFFFFF;
-    }
-
-    /* Bölüm Başlığı ve Reyon Kartları */
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin: 2px 4px 10px;
-    }
-
-    .section-kicker {
-      margin: 0;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .section-meta {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--brand-green);
-    }
-
     .card-stack {
       display: flex;
       flex-direction: column;
@@ -509,7 +405,6 @@
       min-width: 0;
     }
 
-    /* Dribbble Pastel İkon Kapsülü */
     .cat-pastel-badge {
       width: 44px;
       height: 44px;
@@ -560,7 +455,6 @@
       transition: width 0.35s ease;
     }
 
-    /* Ürün Satırları & Dribbble Yeşil Stepper Kapsülü */
     .items-drawer {
       border-top: 1px solid #F3F4F6;
       background: #FFFFFF;
@@ -623,9 +517,8 @@
     }
 
     .market-item-row.is-checked .item-title {
-      text-decoration: line-through;
-      color: var(--text-muted);
-      font-weight: 600;
+      color: var(--brand-green-dark);
+      font-weight: 700;
     }
 
     .item-meta-row {
@@ -650,7 +543,6 @@
       color: var(--text-secondary);
     }
 
-    /* Dribbble - 1 + Yeşil Vurgulu Miktar Kapsülü */
     .qty-stepper {
       display: inline-flex;
       align-items: center;
@@ -713,7 +605,6 @@
       flex-shrink: 0;
     }
 
-    /* Kiler / 2'li Dribbble Ürün Kartları */
     .kiler-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -768,8 +659,7 @@
     }
 
     .kiler-card.is-checked .kiler-title {
-      text-decoration: line-through;
-      color: var(--text-muted);
+      color: var(--brand-green-dark);
     }
 
     .kiler-cat-tag {
@@ -824,7 +714,6 @@
       box-shadow: none;
     }
 
-    /* Sepet & Başlıklar */
     .defter-header {
       display: flex;
       align-items: center;
@@ -936,7 +825,6 @@
       color: var(--brand-green);
     }
 
-    /* Modallar */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1156,69 +1044,127 @@
       padding-top: 10px;
     }
 
-    /* Toast */
-    .toast-box {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 60;
+    .mf-results-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 190px;
+      overflow-y: auto;
+      background: #F4F7F5;
+      border-radius: 18px;
+      padding: 8px;
+      border: 1px solid #E5E7EB;
+    }
+
+    .mf-result-item {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      padding: 8px 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .mf-result-item:active, .mf-result-item.picked {
+      border-color: var(--brand-green);
+      background: var(--brand-mint);
+    }
+
+    .mf-market-badge {
+      display: inline-block;
+      background: var(--brand-green-light);
+      color: var(--brand-green-dark);
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .mf-price-tag {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brand-green-dark);
+      white-space: nowrap;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 88px;
+      left: 50%;
+      z-index: 60;
+      width: calc(100% - 32px);
+      max-width: 398px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      background: rgba(17, 24, 39, 0.94);
+      background: #111827;
       color: #FFFFFF;
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-size: 12px;
-      font-weight: 600;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
-      max-width: 92vw;
+      border-radius: 18px;
+      padding: 12px 15px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
     }
 
     .toast-undo-btn {
       border: none;
       background: var(--brand-green);
       color: #FFFFFF;
-      border-radius: 999px;
-      padding: 4px 11px;
+      border-radius: 10px;
+      padding: 5px 10px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
-  <div id="app-shell" class="app-shell">
+  <div class="app-shell">
     <main id="main-content" class="main-content"></main>
 
-    <!-- Alt 4'lü Sabit Menü -->
-    <nav class="bottom-nav" aria-label="Ana Menü">
+    <nav class="bottom-nav" aria-label="Alt Menü">
       <div class="bottom-nav-grid">
-        <button type="button" data-action="switch-tab" data-tab="liste" id="nav-liste" class="nav-btn">
-          <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        <button id="nav-liste" type="button" data-action="switch-tab" data-tab="liste" class="nav-btn active">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
           </svg>
           <span>Alışveriş</span>
         </button>
 
-        <button type="button" data-action="switch-tab" data-tab="kiler" id="nav-kiler" class="nav-btn">
-          <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        <button id="nav-kiler" type="button" data-action="switch-tab" data-tab="kiler" class="nav-btn">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
           </svg>
-          <span>Kiler & Ara</span>
+          <span>Kiler &amp; Ara</span>
         </button>
 
-        <button type="button" data-action="switch-tab" data-tab="sepet" id="nav-sepet" class="nav-btn">
-          <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <button id="nav-sepet" type="button" data-action="switch-tab" data-tab="sepet" class="nav-btn">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="12" y2="17"></line>
           </svg>
           <span>Sepet Özeti</span>
         </button>
 
         <button type="button" data-action="open-add-modal" class="nav-btn nav-btn-add">
-          <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
           <span>Ürün Ekle</span>
         </button>
@@ -1226,57 +1172,56 @@
     </nav>
   </div>
 
-  <!-- Toast Bildirim Kutusu -->
-  <div id="toast-box" class="toast-box hidden" role="status" aria-live="polite">
-    <span id="toast-text"></span>
-    <button type="button" id="toast-undo-btn" data-action="undo-last" class="toast-undo-btn hidden">Geri Al</button>
+  <div id="toast-box" class="toast-box hidden" role="status">
+    <span id="toast-text" class="truncate">İşlem tamamlandı</span>
+    <button id="toast-undo-btn" type="button" data-action="undo-last" class="toast-undo-btn hidden">Geri Al</button>
   </div>
 
-  <!-- Google Sheets Bağlantı Ayarları Modalı -->
   <div id="settings-modal" class="modal-backdrop hidden" data-action="close-modal-backdrop" data-modal="settings-modal">
     <div class="modal-sheet">
       <div class="modal-handle"></div>
       <div class="modal-header">
         <div>
-          <h3 class="modal-title">Google Sheets Bağlantısı</h3>
-          <p class="modal-sub">Market Alışveriş Listesi Apps Script adresi ve anahtarı</p>
+          <h3 class="modal-title">Drive &amp; Apps Script Bağlantısı</h3>
+          <p class="modal-sub">Market Alışveriş Listesi Web App bilgilerini girin</p>
         </div>
         <button type="button" data-action="close-modal" data-modal="settings-modal" class="icon-close-btn" aria-label="Kapat">✕</button>
       </div>
 
       <div class="modal-form">
         <div class="form-group">
-          <label class="form-label" for="settings-url">Apps Script Web App URL (/exec)</label>
-          <input id="settings-url" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" class="form-input" />
+          <label class="form-label" for="settings-url">Web App URL (/exec)</label>
+          <input id="settings-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="form-input" />
         </div>
-
         <div class="form-group">
-          <label class="form-label" for="settings-secret">Güvenlik Anahtarı (Zorunlu)</label>
-          <input id="settings-secret" type="password" autocomplete="new-password" required placeholder="Script Özelliği WEBHOOK_SECRET" class="form-input" />
+          <label class="form-label" for="settings-secret">Güvenlik Anahtarı (WEBHOOK_SECRET)</label>
+          <input id="settings-secret" type="password" placeholder="Şifrenizi girin" class="form-input" />
         </div>
-
-        <button type="button" data-action="save-settings" class="btn-primary">Bağlantıyı Kaydet ve Senkronize Et</button>
-        <button type="button" data-action="forget-settings" class="btn-danger-outline">Bağlantıyı Unut</button>
+        <button type="button" data-action="save-settings" class="btn-primary">Bağlan ve Senkronize Et</button>
+        <button type="button" data-action="forget-settings" class="btn-danger-outline">Bağlantıyı Sıfırla (Örnek Moda Dön)</button>
       </div>
     </div>
   </div>
 
-  <!-- Yeni Ürün Ekleme Modalı -->
   <div id="add-modal" class="modal-backdrop hidden" data-action="close-modal-backdrop" data-modal="add-modal">
     <div class="modal-sheet">
       <div class="modal-handle"></div>
       <div class="modal-header">
         <div>
           <h3 class="modal-title">Listeye Ürün Ekle</h3>
-          <p class="modal-sub">Google Drive tablosuna anında işlenir (Enter ile seri ekleme)</p>
+          <p class="modal-sub">📍 İstanbul Kayaşehir · Market Fiyatı canlı arama açık</p>
         </div>
         <button type="button" data-action="close-modal" data-modal="add-modal" class="icon-close-btn" aria-label="Kapat">✕</button>
       </div>
 
       <div class="modal-form">
         <div class="form-group">
-          <label class="form-label" for="add-name">Ürün Adı</label>
-          <input id="add-name" type="text" maxlength="100" placeholder="Örn: Tam Yağlı Süt" class="form-input" />
+          <div class="form-label-row">
+            <label class="form-label" for="add-name">Ürün Adı (Yazınca Fiyatlar Gelir)</label>
+            <button type="button" data-action="search-mf-now" class="chip-btn">🔍 Fiyat Ara</button>
+          </div>
+          <input id="add-name" type="text" maxlength="100" autocomplete="off" placeholder="Örn: Tam Yağlı Süt, Zeytinyağı..." class="form-input" />
+          <div id="mf-search-results" class="mf-results-box hidden"></div>
         </div>
 
         <div class="form-group">
@@ -1306,7 +1251,6 @@
     </div>
   </div>
 
-  <!-- Ürün Düzenleme Modalı -->
   <div id="edit-modal" class="modal-backdrop hidden" data-action="close-modal-backdrop" data-modal="edit-modal">
     <div class="modal-sheet">
       <div class="modal-handle"></div>
@@ -1359,29 +1303,48 @@
         URL: 'ml_api_url_v1',
         SECRET: 'ml_api_secret_v1',
         TAB: 'ml_active_tab_v1',
-        FILTER: 'ml_filter_mode_v1',
         CACHE: 'ml_snapshot_cache_v1'
       };
 
       const DEMO_ITEMS = [
-        { id: 'demo-1', category: 'Manav & Meyve', name: 'Domates', quantity: '2 Kg', price: 90, checked: false, note: '' },
-        { id: 'demo-2', category: 'Manav & Meyve', name: 'Muz', quantity: '1 Kg', price: 75, checked: false, note: '' },
-        { id: 'demo-3', category: 'Süt & Kahvaltılık', name: 'Günlük Süt', quantity: '2 Litre', price: 84, checked: true, note: '' },
-        { id: 'demo-4', category: 'Süt & Kahvaltılık', name: 'Gezen Tavuk Yumurtası', quantity: '15 Adet', price: 115, checked: false, note: '' },
-        { id: 'demo-5', category: 'Temel Gıda', name: 'Zeytinyağı', quantity: '1 Lt', price: 340, checked: false, note: '' },
-        { id: 'demo-6', category: 'Temizlik & Bakım', name: 'Bulaşık Makinesi Tableti', quantity: '1 Paket', price: 260, checked: false, note: '' }
+        { id: 'demo-1', category: 'Meyve ve Sebze', name: 'Domates', quantity: '2 Kg', price: 90, checked: false, note: '' },
+        { id: 'demo-2', category: 'Meyve ve Sebze', name: 'Muz', quantity: '1 Kg', price: 75, checked: false, note: '' },
+        { id: 'demo-3', category: 'Süt ve Peynir', name: 'Günlük Süt', quantity: '2 Litre', price: 84, checked: true, note: '' },
+        { id: 'demo-4', category: 'Süt ve Peynir', name: 'Gezen Tavuk Yumurtası', quantity: '15 Adet', price: 115, checked: false, note: '' },
+        { id: 'demo-5', category: 'Tahıl ve Baklagiller', name: 'Zeytinyağı', quantity: '1 Lt', price: 340, checked: false, note: '' },
+        { id: 'demo-6', category: 'Ev halkı', name: 'Bulaşık Makinesi Tableti', quantity: '1 Paket', price: 260, checked: false, note: '' }
       ];
 
-      // Dribbble pastel arka plan + canlı vurgu renk eşleştirmeleri
+      const DEFAULT_CATEGORIES = [
+        'Meyve ve Sebze',
+        'Hamur İşleri',
+        'Süt ve Peynir',
+        'Et ve Balık',
+        'Malzemeler ve Baharatlar',
+        'Dondurulmuş ve Hazır Gıda',
+        'Tahıl ve Baklagiller',
+        'Atıştırmalık ve Tatlı',
+        'İçecekler',
+        'Ev halkı',
+        'Bakım ve Sağlık',
+        'Evcil Hayvan',
+        'Baumarkt & Garten'
+      ];
+
       const AISLE_STYLES = [
-        { keywords: ['manav', 'meyve', 'sebze', 'yeşillik'], emoji: '🥬', colorHex: '#10B981', pastelBg: '#ECFDF5' },
-        { keywords: ['süt', 'kahvaltı', 'peynir', 'yumurta', 'yoğurt'], emoji: '🥛', colorHex: '#0EA5E9', pastelBg: '#F0F9FF' },
-        { keywords: ['et', 'tavuk', 'balık', 'şarküteri', 'kasap'], emoji: '🥩', colorHex: '#F43F5E', pastelBg: '#FFF1F2' },
-        { keywords: ['temel', 'gıda', 'bakliyat', 'makarna', 'yağ', 'un'], emoji: '🌾', colorHex: '#F59E0B', pastelBg: '#FFFBEB' },
-        { keywords: ['fırın', 'ekmek', 'unlu', 'pastane'], emoji: '🥖', colorHex: '#D97706', pastelBg: '#FEF3C7' },
-        { keywords: ['temizlik', 'deterjan', 'ev', 'kağıt'], emoji: '🧼', colorHex: '#6366F1', pastelBg: '#EEF2FF' },
-        { keywords: ['kozmetik', 'kişisel', 'bakım', 'sağlık', 'bebek'], emoji: '✨', colorHex: '#EC4899', pastelBg: '#FDF2F8' },
-        { keywords: ['atıştırmalık', 'içecek', 'çay', 'kahve', 'kuruyemiş'], emoji: '☕', colorHex: '#8B5CF6', pastelBg: '#F5F3FF' }
+        { keywords: ['meyve', 'sebze', 'manav', 'yeşillik'], emoji: '🥬', colorHex: '#10B981', pastelBg: '#ECFDF5' },
+        { keywords: ['hamur', 'fırın', 'ekmek', 'unlu', 'pastane'], emoji: '🥐', colorHex: '#D97706', pastelBg: '#FEF3C7' },
+        { keywords: ['süt', 'peynir', 'kahvaltı', 'yumurta', 'yoğurt'], emoji: '🧀', colorHex: '#0EA5E9', pastelBg: '#F0F9FF' },
+        { keywords: ['et', 'balık', 'tavuk', 'şarküteri', 'kasap'], emoji: '🥩', colorHex: '#F43F5E', pastelBg: '#FFF1F2' },
+        { keywords: ['malzeme', 'baharat', 'sos', 'yağ'], emoji: '🧂', colorHex: '#EA580C', pastelBg: '#FFF7ED' },
+        { keywords: ['dondurulmuş', 'hazır', 'donuk'], emoji: '❄️', colorHex: '#0284C7', pastelBg: '#E0F2FE' },
+        { keywords: ['tahıl', 'baklagil', 'temel', 'gıda', 'makarna', 'pirinç'], emoji: '🌾', colorHex: '#F59E0B', pastelBg: '#FFFBEB' },
+        { keywords: ['atıştırmalık', 'tatlı', 'çikolata', 'bisküvi', 'kuruyemiş'], emoji: '🍫', colorHex: '#8B5CF6', pastelBg: '#F5F3FF' },
+        { keywords: ['içecek', 'su', 'çay', 'kahve', 'meyve suyu'], emoji: '🥤', colorHex: '#06B6D4', pastelBg: '#ECFEFF' },
+        { keywords: ['ev halkı', 'temizlik', 'deterjan', 'ev', 'kağıt'], emoji: '🏠', colorHex: '#6366F1', pastelBg: '#EEF2FF' },
+        { keywords: ['bakım', 'sağlık', 'kozmetik', 'kişisel', 'bebek'], emoji: '🧴', colorHex: '#EC4899', pastelBg: '#FDF2F8' },
+        { keywords: ['evcil', 'hayvan', 'kedi', 'köpek', 'mama'], emoji: '🐾', colorHex: '#A855F7', pastelBg: '#FAF5FF' },
+        { keywords: ['baumarkt', 'garten', 'bahçe', 'hırdavat', 'yapı'], emoji: '🌱', colorHex: '#16A34A', pastelBg: '#DCFCE7' }
       ];
 
       const FALLBACK_PALETTES = [
@@ -1392,26 +1355,6 @@
         { colorHex: '#EC4899', pastelBg: '#FDF2F8' },
         { colorHex: '#F59E0B', pastelBg: '#FFFBEB' }
       ];
-
-      const state = {
-        apiUrl: loadStorage(STORAGE_KEYS.URL, ''),
-        apiSecret: loadStorage(STORAGE_KEYS.SECRET, ''),
-        activeTab: loadStorage(STORAGE_KEYS.TAB, 'liste'),
-        filterMode: loadStorage(STORAGE_KEYS.FILTER, 'ALL'), // ALL | REMAINING | CHECKED
-        selectedAislePill: 'ALL',
-        items: DEMO_ITEMS.slice(),
-        expandedAisles: {},
-        isHeroCartOpen: false,
-        searchQuery: '',
-        kilerCategoryFilter: 'ALL',
-        selectedAddCategory: 'Manav & Meyve',
-        editingItemId: null,
-        selectedEditCategory: 'Manav & Meyve',
-        confirmDeleteId: null,
-        lastToggledItem: null,
-        isLive: false,
-        syncStatus: 'Örnek Mod'
-      };
 
       function loadStorage(key, fallback) {
         try {
@@ -1434,32 +1377,49 @@
         } catch (_) {}
       }
 
-      function saveCache() {
-        if (!state.apiUrl || !state.apiSecret) return;
+      function saveSnapshotCache(data) {
+        if (!data || typeof data !== 'object') return;
         try {
           localStorage.setItem(STORAGE_KEYS.CACHE, JSON.stringify({
             savedAt: Date.now(),
-            items: state.items
+            data: data
           }));
         } catch (_) {}
       }
 
-      function loadCacheOnBoot() {
-        if (!state.apiUrl || !state.apiSecret) return false;
+      function loadSnapshotCache() {
         try {
           const raw = localStorage.getItem(STORAGE_KEYS.CACHE);
-          if (!raw) return false;
+          if (!raw) return null;
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.items)) {
-            state.items = parsed.items;
-            const t = new Date(parsed.savedAt).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-            state.isLive = true;
-            state.syncStatus = 'Önbellek · ' + t;
-            return true;
-          }
-        } catch (_) {}
-        return false;
+          return parsed && parsed.data ? parsed : null;
+        } catch (_) {
+          return null;
+        }
       }
+
+      const state = {
+        apiUrl: loadStorage(STORAGE_KEYS.URL, ''),
+        apiSecret: loadStorage(STORAGE_KEYS.SECRET, ''),
+        activeTab: loadStorage(STORAGE_KEYS.TAB, 'liste'),
+        heroCartOpen: false,
+        searchQuery: '',
+        items: DEMO_ITEMS.slice(),
+        categories: DEFAULT_CATEGORIES.slice(),
+        expandedAisles: {},
+        selectedAddCategory: DEFAULT_CATEGORIES[0],
+        editingItemId: null,
+        selectedEditCategory: DEFAULT_CATEGORIES[0],
+        confirmDeleteItemId: null,
+        lastActionUndo: null,
+        isSubmitting: false,
+        isLive: false,
+        syncStatus: 'Örnek Mod',
+        mfResults: [],
+        mfSearching: false,
+        basketCompare: null,
+        basketComparing: false
+      };
 
       function formatTL(val, withDecimals) {
         const num = Number(val) || 0;
@@ -1469,49 +1429,32 @@
         }) + ' TL';
       }
 
-      function resolveAisleStyle(catName, idx) {
+      function getAisleStyle(catName, idx) {
         const lower = String(catName || '').toLowerCase();
         for (let i = 0; i < AISLE_STYLES.length; i++) {
           if (AISLE_STYLES[i].keywords.some((kw) => lower.includes(kw))) {
             return AISLE_STYLES[i];
           }
         }
-        const fb = FALLBACK_PALETTES[(idx || 0) % FALLBACK_PALETTES.length];
-        return {
-          emoji: '🛒',
-          colorHex: fb.colorHex,
-          pastelBg: fb.pastelBg
-        };
+        const pal = FALLBACK_PALETTES[(idx || 0) % FALLBACK_PALETTES.length];
+        return { emoji: '🛍️', colorHex: pal.colorHex, pastelBg: pal.pastelBg };
       }
 
       function getAllCategories() {
-        const seen = new Set();
-        const list = [];
-        state.items.forEach((item) => {
-          const c = String(item.category || 'Genel Market').trim();
-          if (!seen.has(c)) {
-            seen.add(c);
-            list.push(c);
+        const list = DEFAULT_CATEGORIES.slice();
+        (state.categories || []).forEach((c) => {
+          const clean = String(c || '').trim();
+          if (clean && !list.some((x) => x.toLowerCase() === clean.toLowerCase())) {
+            list.push(clean);
           }
         });
-        if (list.length === 0) {
-          return ['Manav & Meyve', 'Süt & Kahvaltılık', 'Et & Şarküteri', 'Temel Gıda', 'Temizlik & Bakım', 'Atıştırmalık'];
-        }
-        return list;
-      }
-
-      // "2 Kg" -> { num: 2, unit: "Kg" } ayrıştırıcısı
-      function parseQuantityParts(qtyStr) {
-        const raw = String(qtyStr || '1 Adet').trim();
-        const match = raw.match(/^([\d.,]+)\s*(.*)$/);
-        if (match) {
-          const num = parseFloat(match[1].replace(',', '.'));
-          const unit = (match[2] || 'Adet').trim();
-          if (!isNaN(num) && num > 0) {
-            return { num: num, unit: unit };
+        (state.items || []).forEach((it) => {
+          const clean = String(it.category || '').trim();
+          if (clean && !list.some((x) => x.toLowerCase() === clean.toLowerCase())) {
+            list.push(clean);
           }
-        }
-        return { num: 1, unit: raw || 'Adet' };
+        });
+        return list;
       }
 
       function showToast(msg, allowUndo) {
@@ -1522,7 +1465,7 @@
 
         txt.textContent = msg;
         if (undoBtn) {
-          if (allowUndo && state.lastToggledItem) {
+          if (allowUndo && state.lastActionUndo) {
             undoBtn.classList.remove('hidden');
           } else {
             undoBtn.classList.add('hidden');
@@ -1532,15 +1475,15 @@
         clearTimeout(window.__mlToastTimer);
         window.__mlToastTimer = setTimeout(() => {
           box.classList.add('hidden');
-        }, allowUndo ? 4000 : 2500);
+        }, allowUndo ? 4200 : 2600);
       }
 
       async function api(action, payloadObj) {
         if (!state.apiUrl || !state.apiSecret) {
-          throw new Error('Bağlantı URL ve güvenlik anahtarı zorunludur.');
+          throw new Error('Drive bağlantı URL ve şifresi gereklidir.');
         }
 
-        const payload = Object.assign({}, payloadObj || {}, {
+        const body = Object.assign({}, payloadObj || {}, {
           sifre: state.apiSecret,
           action: action
         });
@@ -1548,54 +1491,123 @@
         const response = await fetch(state.apiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload),
+          body: JSON.stringify(body),
           redirect: 'follow'
         });
 
         const json = await response.json();
         if (!json || !json.ok) {
-          throw new Error((json && json.error) || 'Sunucu işlemi reddetti.');
+          throw new Error((json && json.error) || 'İşlem sunucu tarafından reddedildi.');
         }
         return json.data;
+      }
+
+      function applySnapshot(data) {
+        if (!data || typeof data !== 'object') return;
+        if (Array.isArray(data.items)) {
+          state.items = data.items.map((it, idx) => ({
+            id: String(it.id || ('item-' + idx)),
+            row: it.row || null,
+            category: String(it.category || 'Genel Market').trim(),
+            name: String(it.name || '').trim(),
+            quantity: String(it.quantity || '1 Adet').trim(),
+            price: Number(it.price) || 0,
+            checked: Boolean(it.checked),
+            note: String(it.note || '').trim()
+          }));
+        }
+        if (Array.isArray(data.categories) && data.categories.length > 0) {
+          state.categories = data.categories.slice();
+        }
+      }
+
+      function hydrateFromCache() {
+        if (!state.apiUrl || !state.apiSecret) return false;
+        const cached = loadSnapshotCache();
+        if (!cached || !cached.data) return false;
+        applySnapshot(cached.data);
+        const t = new Date(cached.savedAt).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        state.isLive = true;
+        state.syncStatus = 'Önbellek · ' + t;
+        return true;
+      }
+
+      function persistCache() {
+        if (!state.apiUrl || !state.apiSecret) return;
+        saveSnapshotCache({
+          categories: state.categories,
+          items: state.items
+        });
       }
 
       async function syncSnapshot(silent) {
         if (!state.apiUrl || !state.apiSecret) {
           state.isLive = false;
           state.syncStatus = 'Örnek Mod';
-          renderApp();
+          renderApp(true);
           if (!silent) openModal('settings-modal');
           return;
         }
 
-        if (!silent) {
-          state.syncStatus = 'Güncelleniyor...';
-          renderApp();
+        const hadCache = Boolean(loadSnapshotCache());
+        if (!hadCache || !silent) {
+          state.syncStatus = hadCache ? 'Güncelleniyor...' : 'Bağlanıyor...';
+          renderApp(true);
         }
 
         try {
           const data = await api('snapshot', {});
-          if (data && Array.isArray(data.items)) {
-            state.items = data.items;
-            const cats = getAllCategories();
-            if (cats.length > 0 && !cats.includes(state.selectedAddCategory)) {
-              state.selectedAddCategory = cats[0];
-            }
-            if (state.selectedAislePill !== 'ALL' && !cats.includes(state.selectedAislePill)) {
-              state.selectedAislePill = 'ALL';
-            }
-            saveCache();
-          }
+          applySnapshot(data);
+          saveSnapshotCache(data);
           const t = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
           state.isLive = true;
           state.syncStatus = 'Canlı · ' + t;
-          renderApp();
-          if (!silent) showToast('Drive market listesi güncellendi', false);
+          renderApp(true);
+          if (!silent) showToast('Drive alışveriş listesi güncellendi', false);
         } catch (err) {
-          state.syncStatus = state.items.length > 0 ? 'Önbellek (Çevrimdışı)' : 'Hata · ⚙';
-          renderApp();
+          if (!hadCache) {
+            state.isLive = false;
+            state.syncStatus = 'Hata · ⚙';
+          } else {
+            state.syncStatus = 'Önbellek';
+          }
+          renderApp(true);
           if (!silent) showToast(err.message, false);
         }
+      }
+
+      function stepQuantityString(qtyStr, delta) {
+        const clean = String(qtyStr || '1 Adet').trim();
+        const match = clean.match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/);
+        if (match) {
+          const current = parseFloat(match[1].replace(',', '.')) || 1;
+          const unit = match[2] || 'Adet';
+          const next = Math.max(1, Math.round((current + delta) * 10) / 10);
+          return next + (unit ? ' ' + unit : '');
+        }
+        return delta > 0 ? ('2 ' + clean) : clean;
+      }
+
+      function computeStats() {
+        let totalCount = state.items.length;
+        let checkedCount = 0;
+        let totalBudget = 0;
+        let checkedBudget = 0;
+
+        state.items.forEach((it) => {
+          const p = Number(it.price) || 0;
+          totalBudget += p;
+          if (it.checked) {
+            checkedCount++;
+            checkedBudget += p;
+          }
+        });
+
+        const remainingCount = Math.max(0, totalCount - checkedCount);
+        const remainingBudget = Math.max(0, totalBudget - checkedBudget);
+        const pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
+
+        return { totalCount, checkedCount, remainingCount, totalBudget, checkedBudget, remainingBudget, pct };
       }
 
       function createEl(tag, className, text) {
@@ -1605,36 +1617,15 @@
         return el;
       }
 
-      function computeStats() {
-        const totalCount = state.items.length;
-        let checkedCount = 0;
-        let estimatedTotal = 0;
-        let checkedTotal = 0;
-
-        state.items.forEach((item) => {
-          const p = Number(item.price) || 0;
-          estimatedTotal += p;
-          if (item.checked) {
-            checkedCount++;
-            checkedTotal += p;
-          }
-        });
-
-        const remainingCount = Math.max(0, totalCount - checkedCount);
-        const pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
-
-        return { totalCount, checkedCount, remainingCount, pct, estimatedTotal, checkedTotal };
-      }
-
       function renderListeTab(skipAnim) {
         const frag = createEl('div', skipAnim ? '' : 'animate-tab');
         const stats = computeStats();
 
-        // Üst Başlık
         const header = createEl('header', 'top-header');
         const hLeft = createEl('div', 'header-left');
         hLeft.appendChild(createEl('h1', 'app-title truncate', 'Market Listesi'));
-        hLeft.appendChild(createEl('span', 'v-badge', 'v2.2'));
+        hLeft.appendChild(createEl('span', 'v-badge', 'v2.3'));
+        header.appendChild(hLeft);
 
         const hRight = createEl('div', 'header-right');
         const syncBtn = createEl('button', 'status-pill');
@@ -1647,65 +1638,62 @@
         const gearBtn = createEl('button', 'gear-btn', '⚙️');
         gearBtn.type = 'button';
         gearBtn.dataset.action = 'open-settings';
-        gearBtn.setAttribute('aria-label', 'Bağlantı Ayarları');
+        gearBtn.setAttribute('aria-label', 'Drive Ayarları');
         hRight.appendChild(gearBtn);
 
-        header.appendChild(hLeft);
         header.appendChild(hRight);
         frag.appendChild(header);
 
-        // Hero Kart (Canlı Sepet & Yuvarlak Sepete Bak İkonu)
         const hero = createEl('section', 'hero-card');
-        const checkedItems = state.items.filter((i) => i.checked);
+        const checkedItems = state.items.filter((it) => it.checked);
+        const isCartOpen = Boolean(state.heroCartOpen);
 
         const hTop = createEl('div', 'hero-top-row');
         hTop.appendChild(createEl('span', 'hero-kicker', '🛒 ALIŞVERİŞ SEPETİM'));
-        hTop.appendChild(createEl('span', 'hero-badge num', stats.checkedCount + ' / ' + stats.totalCount + ' Eklendi'));
+        hTop.appendChild(createEl('span', 'hero-badge num', checkedItems.length + ' Ürün Sepette'));
         hero.appendChild(hTop);
 
         const hMain = createEl('div', 'hero-main-row');
         const hLeftBlock = createEl('div', 'min-w-0');
-        hLeftBlock.appendChild(createEl('span', 'hero-sublabel', 'Sepetteki Ürün'));
-        hLeftBlock.appendChild(createEl('div', 'hero-amount num', stats.checkedCount + ' Ürün'));
+        hLeftBlock.appendChild(createEl('span', 'hero-sublabel', 'Sepet Toplam Tutarı'));
+        hLeftBlock.appendChild(createEl('div', 'hero-amount num', formatTL(stats.checkedBudget, false)));
         hMain.appendChild(hLeftBlock);
 
-        const hRightGroup = createEl('div', 'hero-right-actions');
-        const basketBox = createEl('div', 'today-pill-box');
-        basketBox.appendChild(createEl('span', 'today-pill-label', 'Sepet Tutarı'));
-        basketBox.appendChild(createEl('span', 'today-pill-val num', formatTL(stats.checkedTotal, false)));
-        hRightGroup.appendChild(basketBox);
-
-        const eyeBtn = createEl('button', 'hero-eye-btn' + (state.isHeroCartOpen ? ' active' : ''), state.isHeroCartOpen ? '✕' : '👁️');
+        const hRightActions = createEl('div', 'hero-right-actions');
+        const eyeBtn = createEl('button', 'hero-eye-btn' + (isCartOpen ? ' active' : ''), isCartOpen ? '✕' : '👁️');
         eyeBtn.type = 'button';
         eyeBtn.dataset.action = 'toggle-hero-cart';
-        eyeBtn.setAttribute('aria-label', state.isHeroCartOpen ? 'Sepeti Kapat' : 'Sepete Bak');
-        eyeBtn.title = state.isHeroCartOpen ? 'Sepeti Kapat' : 'Sepete Bak';
-        hRightGroup.appendChild(eyeBtn);
-
-        hMain.appendChild(hRightGroup);
+        eyeBtn.setAttribute('aria-label', isCartOpen ? 'Sepeti Kapat' : 'Sepete Bak');
+        hRightActions.appendChild(eyeBtn);
+        hMain.appendChild(hRightActions);
         hero.appendChild(hMain);
 
-        if (state.isHeroCartOpen) {
+        if (isCartOpen) {
           const cartDrawer = createEl('div', 'hero-cart-drawer');
           if (checkedItems.length === 0) {
-            const emptyMsg = createEl('p', 'page-sub', 'Sepetiniz henüz boş. Kapatıp aşağıdaki reyon çekmecelerinden ürün seçebilirsiniz.');
-            emptyMsg.style.padding = '8px 2px';
+            const emptyMsg = createEl('p', 'cat-sub', 'Sepetiniz henüz boş. Sepeti kapatıp reyon çekmecelerinden ürün ekleyebilirsiniz.');
+            emptyMsg.style.padding = '8px 0';
             cartDrawer.appendChild(emptyMsg);
           } else {
-            checkedItems.forEach((cItem) => {
+            checkedItems.forEach((it) => {
               const cRow = createEl('div', 'hero-cart-row');
               const cInfo = createEl('div', 'min-w-0');
-              cInfo.appendChild(createEl('p', 'item-title truncate', '✓ ' + cItem.name));
-              const subTxt = cItem.quantity + ' · ' + cItem.category + (Number(cItem.price) > 0 ? (' · ' + formatTL(cItem.price, false)) : '');
-              cInfo.appendChild(createEl('p', 'item-note-inline truncate', subTxt));
-              cRow.appendChild(cInfo);
+              cInfo.appendChild(createEl('p', 'item-title truncate', it.name));
+              cInfo.appendChild(
+                createEl(
+                  'p',
+                  'cat-sub truncate',
+                  it.category + ' · ' + it.quantity + (it.price > 0 ? ' · ' + formatTL(it.price, false) : '')
+                )
+              );
 
               const remBtn = createEl('button', 'hero-cart-remove', 'Çıkar');
               remBtn.type = 'button';
               remBtn.dataset.action = 'toggle-item';
-              remBtn.dataset.itemId = cItem.id;
-              cRow.appendChild(remBtn);
+              remBtn.dataset.itemId = it.id;
 
+              cRow.appendChild(cInfo);
+              cRow.appendChild(remBtn);
               cartDrawer.appendChild(cRow);
             });
           }
@@ -1714,40 +1702,34 @@
 
         frag.appendChild(hero);
 
-        // Sepete Bak açıkken aşağıdaki reyon çekmecelerini ekrandan kaldır; kapanınca geri getir
-        if (state.isHeroCartOpen) {
-          return frag;
-        }
-
-        const groupsMap = {};
-        const groupOrder = [];
-        state.items.forEach((item) => {
-          const cat = item.category || 'Genel Market';
-          if (!groupsMap[cat]) {
-            groupsMap[cat] = [];
-            groupOrder.push(cat);
-          }
-          groupsMap[cat].push(item);
-        });
-
-        if (groupOrder.length === 0) {
-          const emptyCard = createEl('div', 'spendee-card');
-          emptyCard.style.padding = '18px';
-          emptyCard.appendChild(createEl('p', 'page-sub', 'Listede ürün yok. Sağ alttan yeni ürün ekleyebilirsiniz.'));
-          frag.appendChild(emptyCard);
+        if (isCartOpen) {
           return frag;
         }
 
         const cardsStack = createEl('div', 'card-stack');
+        const groups = {};
+        const groupOrder = getAllCategories();
 
-        groupOrder.forEach((catName, idx) => {
-          const aisleItems = groupsMap[catName];
-          const style = resolveAisleStyle(catName, idx);
-          const aisleChecked = aisleItems.filter((i) => i.checked).length;
-          const aisleTotal = aisleItems.length;
-          const aislePct = aisleTotal > 0 ? Math.round((aisleChecked / aisleTotal) * 100) : 0;
-          const aislePriceSum = aisleItems.reduce((s, i) => s + (Number(i.price) || 0), 0);
-          const isCollapsed = !Boolean(state.expandedAisles[catName]);
+        groupOrder.forEach((cat) => {
+          groups[cat] = [];
+        });
+
+        state.items.forEach((it) => {
+          const cat = it.category || 'Genel Market';
+          if (!groups[cat]) {
+            groups[cat] = [];
+            groupOrder.push(cat);
+          }
+          groups[cat].push(it);
+        });
+
+        groupOrder.forEach((catName, gIdx) => {
+          const catItems = groups[catName] || [];
+          const style = getAisleStyle(catName, gIdx);
+          const catChecked = catItems.filter((i) => i.checked).length;
+          const catSum = catItems.reduce((s, i) => s + (Number(i.price) || 0), 0);
+          const catPct = catItems.length > 0 ? Math.round((catChecked / catItems.length) * 100) : 0;
+          const isOpen = state.expandedAisles[catName] === true;
 
           const card = createEl('section', 'spendee-card');
 
@@ -1757,95 +1739,98 @@
           headBtn.dataset.aisle = catName;
 
           const top = createEl('div', 'cat-card-top');
-          const cLeft = createEl('div', 'cat-card-left');
+          const left = createEl('div', 'cat-card-left');
+
           const badge = createEl('span', 'cat-pastel-badge', style.emoji);
           badge.style.backgroundColor = style.pastelBg;
-          cLeft.appendChild(badge);
+          left.appendChild(badge);
 
           const tBox = createEl('div', 'min-w-0');
-          tBox.appendChild(createEl('p', 'cat-name truncate', catName));
+          tBox.appendChild(createEl('h2', 'cat-name truncate', catName));
           tBox.appendChild(
             createEl(
               'p',
               'cat-sub truncate',
-              aisleChecked + '/' + aisleTotal + ' alındı' + (aislePriceSum > 0 ? (' · ~' + formatTL(aislePriceSum, false)) : '')
+              catItems.length === 0
+                ? 'Henüz ürün yok'
+                : (catChecked + ' eklendi' + (catSum > 0 ? ' · ' + formatTL(catSum, false) : ''))
             )
           );
-          cLeft.appendChild(tBox);
-          top.appendChild(cLeft);
+          left.appendChild(tBox);
+          top.appendChild(left);
 
-          const rightChevron = aisleChecked + ' eklendi ' + (isCollapsed ? '›' : '▾');
-          top.appendChild(createEl('span', 'cat-limit num', rightChevron));
+          const rightTag = createEl('span', 'cat-limit num', catChecked + '/' + catItems.length + (isOpen ? ' ▾' : ' ›'));
+          top.appendChild(rightTag);
           headBtn.appendChild(top);
 
           const pTrack = createEl('div', 'progress-track');
           const pFill = createEl('div', 'progress-fill');
-          pFill.style.width = aislePct + '%';
-          pFill.style.backgroundColor = style.colorHex;
+          pFill.style.width = catPct + '%';
+          pFill.style.backgroundColor = catPct === 100 && catItems.length > 0 ? '#16A34A' : style.colorHex;
           pTrack.appendChild(pFill);
           headBtn.appendChild(pTrack);
 
           card.appendChild(headBtn);
 
-          if (!isCollapsed) {
+          if (isOpen) {
             const drawer = createEl('div', 'items-drawer');
 
-            aisleItems.forEach((item) => {
-              const row = createEl('div', 'market-item-row' + (item.checked ? ' is-checked' : ''));
+            if (catItems.length === 0) {
+              const emptyRow = createEl('div', 'market-item-row');
+              const addShortcut = createEl('button', 'chip-btn', '+ ' + catName + ' reyonuna ürün ekle');
+              addShortcut.type = 'button';
+              addShortcut.dataset.action = 'open-add-for-cat';
+              addShortcut.dataset.category = catName;
+              emptyRow.appendChild(addShortcut);
+              drawer.appendChild(emptyRow);
+            }
+
+            catItems.forEach((it) => {
+              const row = createEl('div', 'market-item-row' + (it.checked ? ' is-checked' : ''));
 
               const checkBtn = createEl('button', 'item-check-area');
               checkBtn.type = 'button';
               checkBtn.dataset.action = 'toggle-item';
-              checkBtn.dataset.itemId = item.id;
+              checkBtn.dataset.itemId = it.id;
 
-              const chkBox = createEl('span', 'check-circle', item.checked ? '✓' : '');
-              checkBtn.appendChild(chkBox);
+              const circle = createEl('span', 'check-circle', it.checked ? '✓' : '');
+              checkBtn.appendChild(circle);
 
               const info = createEl('div', 'min-w-0');
-              info.appendChild(createEl('p', 'item-title truncate', item.name));
+              info.appendChild(createEl('p', 'item-title truncate', it.name));
 
-              const metaRow = createEl('div', 'item-meta-row');
-              if (Number(item.price) > 0) {
-                metaRow.appendChild(createEl('span', 'item-price-inline num', formatTL(item.price, false)));
-              }
-              if (item.note) {
-                metaRow.appendChild(createEl('span', 'item-note-inline truncate', (Number(item.price) > 0 ? '· ' : '') + item.note));
-              }
-              if (metaRow.childNodes.length > 0) {
+              if (it.price > 0 || it.note) {
+                const metaRow = createEl('div', 'item-meta-row');
+                if (it.price > 0) {
+                  metaRow.appendChild(createEl('span', 'item-price-inline num', formatTL(it.price, false)));
+                }
+                if (it.note) {
+                  metaRow.appendChild(createEl('span', 'item-note-inline truncate', '· ' + it.note));
+                }
                 info.appendChild(metaRow);
               }
               checkBtn.appendChild(info);
               row.appendChild(checkBtn);
 
-              // Satır içi - Miktar + Stepper Kapsülü
               const stepper = createEl('div', 'qty-stepper');
               const minusBtn = createEl('button', 'stepper-btn', '−');
               minusBtn.type = 'button';
               minusBtn.dataset.action = 'step-qty';
-              minusBtn.dataset.itemId = item.id;
+              minusBtn.dataset.itemId = it.id;
               minusBtn.dataset.delta = '-1';
-              minusBtn.setAttribute('aria-label', 'Miktar azalt');
 
-              const valSpan = createEl('span', 'stepper-val num', item.quantity);
+              const valSpan = createEl('span', 'stepper-val num', it.quantity);
 
               const plusBtn = createEl('button', 'stepper-btn', '+');
               plusBtn.type = 'button';
               plusBtn.dataset.action = 'step-qty';
-              plusBtn.dataset.itemId = item.id;
+              plusBtn.dataset.itemId = it.id;
               plusBtn.dataset.delta = '1';
-              plusBtn.setAttribute('aria-label', 'Miktar artır');
 
               stepper.appendChild(minusBtn);
               stepper.appendChild(valSpan);
               stepper.appendChild(plusBtn);
               row.appendChild(stepper);
-
-              const editBtn = createEl('button', 'item-edit-btn', '✎');
-              editBtn.type = 'button';
-              editBtn.dataset.action = 'open-edit-item';
-              editBtn.dataset.itemId = item.id;
-              editBtn.setAttribute('aria-label', 'Düzenle');
-              row.appendChild(editBtn);
 
               drawer.appendChild(row);
             });
@@ -1863,96 +1848,62 @@
       function renderKilerTab(skipAnim) {
         const frag = createEl('div', skipAnim ? '' : 'animate-tab');
         const q = (state.searchQuery || '').trim().toLowerCase();
-        const cats = getAllCategories();
 
-        const filtered = state.items.filter((item) => {
-          const catOk = state.kilerCategoryFilter === 'ALL' || item.category === state.kilerCategoryFilter;
-          if (!catOk) return false;
+        const filtered = state.items.filter((it) => {
           if (!q) return true;
-          return item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+          return it.name.toLowerCase().includes(q) || it.category.toLowerCase().includes(q) || it.note.toLowerCase().includes(q);
         });
 
         const header = createEl('header', 'defter-header');
-        const hLeft = createEl('div', '');
-        hLeft.appendChild(createEl('h1', 'page-title', 'Kiler & Hızlı Seçim'));
-        hLeft.appendChild(createEl('p', 'page-sub', 'Kartlara tek dokunuşla listeye al veya çıkar'));
-        header.appendChild(hLeft);
+        const left = createEl('div', '');
+        left.appendChild(createEl('h1', 'page-title', 'Kiler & Hızlı Arama'));
+        left.appendChild(createEl('p', 'page-sub', 'Kartlara dokunarak sepete ekleyin veya düzenleyin'));
+        header.appendChild(left);
         header.appendChild(createEl('span', 'count-pill num', filtered.length + ' Ürün'));
         frag.appendChild(header);
 
         const search = createEl('input', 'search-input');
         search.type = 'search';
         search.value = state.searchQuery;
-        search.placeholder = 'Ürün veya reyon adı ara...';
-        search.dataset.action = 'search-kiler';
+        search.placeholder = 'Ürün veya reyon ara (Süt, Domates, Zeytinyağı...)';
+        search.dataset.action = 'search-items';
         frag.appendChild(search);
 
-        // Yatay Reyon Kapsülleri
-        const chipsBar = createEl('div', 'aisle-pills-scroller');
-        const allChip = createEl('button', 'aisle-pill-btn' + (state.kilerCategoryFilter === 'ALL' ? ' active' : ''));
-        allChip.type = 'button';
-        allChip.dataset.action = 'set-kiler-cat';
-        allChip.dataset.category = 'ALL';
-        allChip.appendChild(createEl('span', '', 'Tümü'));
-        allChip.appendChild(createEl('span', 'aisle-pill-count num', state.items.length));
-        chipsBar.appendChild(allChip);
-
-        cats.forEach((cat, idx) => {
-          const st = resolveAisleStyle(cat, idx);
-          const isSel = state.kilerCategoryFilter === cat;
-          const chip = createEl('button', 'aisle-pill-btn' + (isSel ? ' active' : ''));
-          chip.type = 'button';
-          chip.dataset.action = 'set-kiler-cat';
-          chip.dataset.category = cat;
-          chip.textContent = st.emoji + ' ' + cat;
-          chipsBar.appendChild(chip);
-        });
-        frag.appendChild(chipsBar);
-
-        if (filtered.length === 0) {
-          const emptyCard = createEl('section', 'spendee-card');
-          emptyCard.style.padding = '16px';
-          emptyCard.appendChild(createEl('p', 'page-sub', 'Aramanıza uygun ürün bulunamadı.'));
-          frag.appendChild(emptyCard);
-          return frag;
-        }
-
-        // Dribbble 2'li Izgara Kart Düzeni
         const grid = createEl('div', 'kiler-grid');
+        filtered.forEach((it, idx) => {
+          const style = getAisleStyle(it.category, idx);
+          const card = createEl('article', 'kiler-card' + (it.checked ? ' is-checked' : ''));
 
-        filtered.forEach((item, idx) => {
-          const st = resolveAisleStyle(item.category, idx);
-          const card = createEl('div', 'kiler-card' + (item.checked ? ' is-checked' : ''));
-
-          const topPart = createEl('div', '');
-          const cTop = createEl('div', 'kiler-card-top');
-          const iconBox = createEl('div', 'kiler-emoji-box', st.emoji);
-          iconBox.style.backgroundColor = st.pastelBg;
-          cTop.appendChild(iconBox);
+          const top = createEl('div', 'kiler-card-top');
+          const emojiBox = createEl('div', 'kiler-emoji-box', style.emoji);
+          emojiBox.style.backgroundColor = style.pastelBg;
+          top.appendChild(emojiBox);
 
           const editBtn = createEl('button', 'item-edit-btn', '✎');
           editBtn.type = 'button';
           editBtn.dataset.action = 'open-edit-item';
-          editBtn.dataset.itemId = item.id;
-          cTop.appendChild(editBtn);
+          editBtn.dataset.itemId = it.id;
+          top.appendChild(editBtn);
+          card.appendChild(top);
 
-          topPart.appendChild(cTop);
-          topPart.appendChild(createEl('p', 'kiler-title', item.name));
-          topPart.appendChild(createEl('p', 'kiler-cat-tag truncate', item.category));
-          card.appendChild(topPart);
+          const body = createEl('div', '');
+          body.appendChild(createEl('h3', 'kiler-title', it.name));
+          body.appendChild(createEl('p', 'kiler-cat-tag truncate', it.category));
+          card.appendChild(body);
 
           const foot = createEl('div', 'kiler-card-foot');
-          const priceWrap = createEl('div', 'min-w-0');
-          priceWrap.appendChild(createEl('span', 'kiler-price num', Number(item.price) > 0 ? formatTL(item.price, false) : '—'));
-          priceWrap.appendChild(createEl('span', 'kiler-qty truncate', item.quantity));
-          foot.appendChild(priceWrap);
+          const priceCol = createEl('div', 'min-w-0');
+          priceCol.appendChild(createEl('span', 'kiler-price num', it.price > 0 ? formatTL(it.price, false) : it.quantity));
+          if (it.price > 0) {
+            priceCol.appendChild(createEl('span', 'kiler-qty truncate', it.quantity));
+          }
+          foot.appendChild(priceCol);
 
-          const toggleBtn = createEl('button', 'kiler-toggle-circle', item.checked ? '✓' : '+');
-          toggleBtn.type = 'button';
-          toggleBtn.dataset.action = 'toggle-item';
-          toggleBtn.dataset.itemId = item.id;
-          toggleBtn.setAttribute('aria-label', item.checked ? 'Listeye geri al' : 'Sepete ekle');
-          foot.appendChild(toggleBtn);
+          const togBtn = createEl('button', 'kiler-toggle-circle', it.checked ? '✓' : '+');
+          togBtn.type = 'button';
+          togBtn.dataset.action = 'toggle-item';
+          togBtn.dataset.itemId = it.id;
+          foot.appendChild(togBtn);
 
           card.appendChild(foot);
           grid.appendChild(card);
@@ -1965,76 +1916,91 @@
       function renderSepetTab(skipAnim) {
         const frag = createEl('div', skipAnim ? '' : 'animate-tab');
         const stats = computeStats();
-        const checkedItems = state.items.filter((i) => i.checked);
 
         const header = createEl('header', 'defter-header');
-        const hLeft = createEl('div', '');
-        hLeft.appendChild(createEl('h1', 'page-title', 'Sepet Özeti & Kasa'));
-        hLeft.appendChild(createEl('p', 'page-sub', 'Alınan ürünler ve yeni alışveriş sıfırlama'));
-        header.appendChild(hLeft);
+        const left = createEl('div', '');
+        left.appendChild(createEl('h1', 'page-title', 'Sepet & Bütçe Özeti'));
+        left.appendChild(createEl('p', 'page-sub', '📍 İstanbul Kayaşehir · Kasa öncesi durum'));
+        header.appendChild(left);
         header.appendChild(createEl('span', 'count-pill num', '%' + stats.pct + ' Tamam'));
         frag.appendChild(header);
 
         const sumBox = createEl('section', 'summary-box');
-        const sumHead = createEl('div', 'summary-head');
-        sumHead.appendChild(createEl('h2', 'summary-head-title', 'Alışveriş Özeti'));
-        sumHead.appendChild(createEl('span', 'summary-period-badge', stats.checkedCount + '/' + stats.totalCount + ' Ürün'));
-        sumBox.appendChild(sumHead);
+        const sHead = createEl('div', 'summary-head');
+        sHead.appendChild(createEl('h2', 'summary-head-title', 'Alışveriş Bütçe Özeti'));
+        sHead.appendChild(createEl('span', 'summary-period-badge num', stats.checkedCount + '/' + stats.totalCount + ' Ürün'));
+        sumBox.appendChild(sHead);
 
         const r1 = createEl('div', 'summary-row');
-        r1.appendChild(createEl('span', 'form-label', 'Tüm Liste Tahmini'));
-        r1.appendChild(createEl('span', 'cat-mid-val num', formatTL(stats.estimatedTotal, true)));
+        r1.appendChild(createEl('span', 'form-label', 'Sepete Atılan (Alınan)'));
+        r1.appendChild(createEl('span', 'instant-rem-val num', formatTL(stats.checkedBudget, true)));
         sumBox.appendChild(r1);
 
         const r2 = createEl('div', 'summary-row');
-        r2.appendChild(createEl('span', 'form-label', 'Kalan Ürün Sayısı'));
-        r2.appendChild(createEl('span', 'cat-mid-val num', stats.remainingCount + ' Ürün'));
+        r2.appendChild(createEl('span', 'form-label', 'Listede Kalan Tahmini'));
+        r2.appendChild(createEl('span', 'cat-mid-val num', formatTL(stats.remainingBudget, true)));
         sumBox.appendChild(r2);
 
         const r3 = createEl('div', 'summary-row');
-        r3.appendChild(createEl('span', 'modal-title', 'Sepetteki Ürün Tutarı'));
-        r3.appendChild(createEl('span', 'instant-rem-val num', formatTL(stats.checkedTotal, true)));
+        r3.appendChild(createEl('span', 'modal-title', 'Genel Liste Toplamı'));
+        r3.appendChild(createEl('span', 'cat-mid-val num', formatTL(stats.totalBudget, true)));
         sumBox.appendChild(r3);
 
         frag.appendChild(sumBox);
 
-        if (checkedItems.length > 0) {
-          const resetBtn = createEl('button', 'btn-primary', '🔄 Alışverişi Tamamla (İşaretleri Sıfırla)');
+        const compBox = createEl('section', 'summary-box');
+        const cHead = createEl('div', 'summary-head');
+        cHead.appendChild(createEl('h2', 'summary-head-title', '🏪 Kayaşehir Market Fiyatı Karşılaştır'));
+        const cmpBtn = createEl('button', 'chip-btn', state.basketComparing ? 'Sorgulanıyor...' : '⚡ Karşılaştır');
+        cmpBtn.type = 'button';
+        cmpBtn.dataset.action = 'compare-basket-now';
+        cHead.appendChild(cmpBtn);
+        compBox.appendChild(cHead);
+
+        if (!state.basketCompare) {
+          const infoRow = createEl('div', 'summary-row');
+          infoRow.appendChild(
+            createEl(
+              'p',
+              'cat-sub',
+              'Sepetinizdeki (veya listenizdeki) ürünlerin İstanbul Kayaşehir çevresindeki BİM, A101, ŞOK, Migros ve Tarım Kredi toplam tutarlarını karşılaştırmak için dokunun.'
+            )
+          );
+          compBox.appendChild(infoRow);
+        } else if (Array.isArray(state.basketCompare.ranking) && state.basketCompare.ranking.length > 0) {
+          state.basketCompare.ranking.forEach((mk, i) => {
+            const mRow = createEl('div', 'summary-row');
+            const mLeft = createEl('div', 'min-w-0');
+            mLeft.appendChild(createEl('p', 'item-title truncate', (i === 0 ? '🏆 ' : '') + mk.market));
+            mLeft.appendChild(createEl('p', 'cat-sub', mk.matchedCount + ' ürün eşleşti'));
+            mRow.appendChild(mLeft);
+            mRow.appendChild(createEl('span', 'cat-mid-val num', formatTL(mk.total, true)));
+            compBox.appendChild(mRow);
+          });
+        } else {
+          const noRow = createEl('div', 'summary-row');
+          noRow.appendChild(createEl('p', 'cat-sub', 'Eşleşen market fiyatı bulunamadı.'));
+          compBox.appendChild(noRow);
+        }
+
+        frag.appendChild(compBox);
+
+        if (stats.checkedCount > 0) {
+          const resetBtn = createEl('button', 'btn-primary', '✓ Alışverişi Tamamla (Sepetteki ' + stats.checkedCount + ' İşareti Sıfırla)');
           resetBtn.type = 'button';
           resetBtn.dataset.action = 'reset-checked';
-          resetBtn.style.marginBottom = '14px';
           frag.appendChild(resetBtn);
-
-          const card = createEl('section', 'spendee-card');
-          card.style.padding = '8px 14px';
-          checkedItems.forEach((item) => {
-            const row = createEl('div', 'market-item-row');
-            const left = createEl('div', 'min-w-0');
-            left.appendChild(createEl('p', 'item-title truncate', '✓ ' + item.name));
-            left.appendChild(createEl('p', 'item-meta-row truncate', item.category + ' · ' + item.quantity));
-            row.appendChild(left);
-
-            const priceEl = createEl('span', 'item-price-inline num', formatTL(item.price, true));
-            row.appendChild(priceEl);
-            card.appendChild(row);
-          });
-          frag.appendChild(card);
-        } else {
-          const emptyCard = createEl('section', 'spendee-card');
-          emptyCard.style.padding = '16px';
-          emptyCard.appendChild(createEl('p', 'page-sub', 'Sepette henüz işaretlenmiş ürün yok. Alışveriş sekmesinden ürünlere dokunarak sepete ekleyebilirsiniz.'));
-          frag.appendChild(emptyCard);
         }
 
         return frag;
       }
 
       function renderApp(skipAnim) {
+        const prevY = window.scrollY;
         const main = document.getElementById('main-content');
         if (!main) return;
-        const prevScrollY = window.scrollY;
-        main.textContent = '';
 
+        main.textContent = '';
         if (state.activeTab === 'kiler') {
           main.appendChild(renderKilerTab(skipAnim));
         } else if (state.activeTab === 'sepet') {
@@ -2049,7 +2015,7 @@
         });
 
         if (skipAnim) {
-          window.scrollTo(0, prevScrollY);
+          window.scrollTo(0, prevY);
         }
       }
 
@@ -2063,7 +2029,7 @@
         if (el) el.classList.add('hidden');
         if (id === 'edit-modal') {
           state.editingItemId = null;
-          state.confirmDeleteId = null;
+          state.confirmDeleteItemId = null;
         }
       }
 
@@ -2074,19 +2040,324 @@
 
         const cats = getAllCategories();
         cats.forEach((cat, idx) => {
-          const st = resolveAisleStyle(cat, idx);
-          const isSel = cat === selectedCat;
-          const btn = createEl('button', 'cat-option-btn' + (isSel ? ' selected' : ''));
+          const style = getAisleStyle(cat, idx);
+          const isSelected = cat.toLowerCase() === String(selectedCat || '').toLowerCase();
+          const btn = createEl('button', 'cat-option-btn' + (isSelected ? ' selected' : ''));
           btn.type = 'button';
           btn.dataset.action = actionName;
           btn.dataset.category = cat;
 
-          const b = createEl('span', 'mini-badge', st.emoji);
-          b.style.backgroundColor = st.pastelBg;
-          btn.appendChild(b);
+          const badge = createEl('span', 'mini-badge', style.emoji);
+          badge.style.backgroundColor = style.pastelBg;
+          btn.appendChild(badge);
           btn.appendChild(createEl('span', 'truncate', cat));
           grid.appendChild(btn);
         });
+      }
+
+      function renderMfResults() {
+        const box = document.getElementById('mf-search-results');
+        if (!box) return;
+        box.textContent = '';
+
+        if (state.mfSearching) {
+          box.classList.remove('hidden');
+          box.appendChild(createEl('p', 'cat-sub', '⏳ İstanbul Kayaşehir market fiyatları aranıyor...'));
+          return;
+        }
+
+        if (!Array.isArray(state.mfResults) || state.mfResults.length === 0) {
+          box.classList.add('hidden');
+          return;
+        }
+
+        box.classList.remove('hidden');
+        state.mfResults.forEach((item, idx) => {
+          const row = createEl('button', 'mf-result-item');
+          row.type = 'button';
+          row.dataset.action = 'pick-mf-item';
+          row.dataset.mfIndex = String(idx);
+
+          const left = createEl('div', 'min-w-0');
+          left.appendChild(createEl('p', 'item-title truncate', item.title));
+          const subLine = createEl('div', 'item-meta-row');
+          if (item.cheapestMarket) {
+            subLine.appendChild(createEl('span', 'mf-market-badge', item.cheapestMarket));
+          }
+          if (item.weight) {
+            subLine.appendChild(createEl('span', 'cat-sub', item.weight));
+          }
+          left.appendChild(subLine);
+
+          row.appendChild(left);
+          row.appendChild(createEl('span', 'mf-price-tag num', formatTL(item.minPrice, true)));
+          box.appendChild(row);
+        });
+      }
+
+      async function runMarketFiyatiSearch() {
+        const nameInp = document.getElementById('add-name');
+        const q = nameInp ? nameInp.value.trim() : '';
+        if (q.length < 2) {
+          state.mfResults = [];
+          renderMfResults();
+          return;
+        }
+
+        if (!state.apiUrl || !state.apiSecret) {
+          showToast('Canlı market fiyatı için önce ⚙️ Drive bağlantısını kaydedin.', false);
+          return;
+        }
+
+        state.mfSearching = true;
+        renderMfResults();
+
+        try {
+          const data = await api('search_market_price', { query: q });
+          state.mfResults = Array.isArray(data && data.results) ? data.results : [];
+        } catch (err) {
+          state.mfResults = [];
+          showToast(err.message, false);
+        } finally {
+          state.mfSearching = false;
+          renderMfResults();
+        }
+      }
+
+      async function handleCompareBasket() {
+        if (state.basketComparing) return;
+        if (!state.apiUrl || !state.apiSecret) {
+          showToast('Market karşılaştırması için önce ⚙️ Drive bağlantısını kaydedin.', false);
+          return;
+        }
+
+        const checked = state.items.filter((it) => it.checked);
+        const targetList = checked.length > 0 ? checked : state.items.slice(0, 15);
+        if (targetList.length === 0) {
+          showToast('Karşılaştırılacak ürün bulunamadı.', false);
+          return;
+        }
+
+        state.basketComparing = true;
+        renderApp(true);
+
+        try {
+          const data = await api('compare_basket', {
+            items: targetList.map((it) => ({ name: it.name, quantity: it.quantity }))
+          });
+          state.basketCompare = data || null;
+          showToast('Kayaşehir market fiyatları karşılaştırıldı', false);
+        } catch (err) {
+          showToast(err.message, false);
+        } finally {
+          state.basketComparing = false;
+          renderApp(true);
+        }
+      }
+
+      async function handleToggleItem(itemId) {
+        const item = state.items.find((it) => it.id === itemId);
+        if (!item) return;
+
+        const prevChecked = item.checked;
+        item.checked = !prevChecked;
+        state.lastActionUndo = { type: 'toggle', id: item.id, prevChecked: prevChecked };
+        renderApp(true);
+
+        if (!state.apiUrl || !state.apiSecret) {
+          showToast(item.checked ? ('✓ ' + item.name + ' sepete atıldı') : (item.name + ' geri alındı'), true);
+          return;
+        }
+
+        try {
+          await api('toggle_item', { id: item.id, row: item.row, checked: item.checked });
+          persistCache();
+          showToast(item.checked ? ('✓ ' + item.name + ' sepete atıldı') : (item.name + ' geri alındı'), true);
+        } catch (err) {
+          item.checked = prevChecked;
+          renderApp(true);
+          showToast(err.message, false);
+        }
+      }
+
+      async function handleStepQty(itemId, delta) {
+        const item = state.items.find((it) => it.id === itemId);
+        if (!item) return;
+
+        const prevQty = item.quantity;
+        const nextQty = stepQuantityString(prevQty, delta);
+        if (nextQty === prevQty) return;
+
+        item.quantity = nextQty;
+        renderApp(true);
+
+        if (!state.apiUrl || !state.apiSecret) return;
+
+        try {
+          await api('update_item', { id: item.id, row: item.row, quantity: nextQty });
+          persistCache();
+        } catch (err) {
+          item.quantity = prevQty;
+          renderApp(true);
+          showToast(err.message, false);
+        }
+      }
+
+      async function handleSubmitNewItem() {
+        if (state.isSubmitting) return;
+        const nameInp = document.getElementById('add-name');
+        const qtyInp = document.getElementById('add-qty');
+        const priceInp = document.getElementById('add-price');
+
+        const name = nameInp ? nameInp.value.trim() : '';
+        const quantity = qtyInp && qtyInp.value.trim() ? qtyInp.value.trim() : '1 Adet';
+        const price = priceInp ? (parseFloat(priceInp.value) || 0) : 0;
+        const category = state.selectedAddCategory || DEFAULT_CATEGORIES[0];
+
+        if (!name) {
+          showToast('Lütfen ürün adı yazın.', false);
+          if (nameInp) nameInp.focus();
+          return;
+        }
+
+        closeModal('add-modal');
+
+        if (!state.apiUrl || !state.apiSecret) {
+          const created = {
+            id: 'demo-' + Date.now(),
+            category: category,
+            name: name,
+            quantity: quantity,
+            price: price,
+            checked: false,
+            note: ''
+          };
+          state.items.unshift(created);
+          state.expandedAisles[category] = true;
+          renderApp(true);
+          showToast('"' + name + '" listeye eklendi', false);
+          return;
+        }
+
+        state.isSubmitting = true;
+        try {
+          const res = await api('add_item', {
+            name: name,
+            category: category,
+            quantity: quantity,
+            price: price
+          });
+          state.items.unshift({
+            id: res.id || ('row-' + Date.now()),
+            row: res.row || null,
+            category: res.category || category,
+            name: res.name || name,
+            quantity: res.quantity || quantity,
+            price: Number(res.price) || price,
+            checked: false,
+            note: ''
+          });
+          state.expandedAisles[category] = true;
+          persistCache();
+          renderApp(true);
+          showToast('"' + name + '" Drive listesine eklendi', false);
+        } catch (err) {
+          showToast(err.message, false);
+        } finally {
+          state.isSubmitting = false;
+        }
+      }
+
+      async function handleSaveEditedItem() {
+        const item = state.items.find((it) => it.id === state.editingItemId);
+        if (!item) return;
+
+        const nameInp = document.getElementById('edit-name');
+        const qtyInp = document.getElementById('edit-qty');
+        const priceInp = document.getElementById('edit-price');
+
+        const newName = nameInp && nameInp.value.trim() ? nameInp.value.trim() : item.name;
+        const newQty = qtyInp && qtyInp.value.trim() ? qtyInp.value.trim() : item.quantity;
+        const newPrice = priceInp ? (parseFloat(priceInp.value) || 0) : item.price;
+        const newCat = state.selectedEditCategory || item.category;
+
+        closeModal('edit-modal');
+
+        item.name = newName;
+        item.quantity = newQty;
+        item.price = newPrice;
+        item.category = newCat;
+        renderApp(true);
+
+        if (!state.apiUrl || !state.apiSecret) {
+          showToast('Ürün güncellendi', false);
+          return;
+        }
+
+        try {
+          await api('update_item', {
+            id: item.id,
+            row: item.row,
+            name: newName,
+            quantity: newQty,
+            price: newPrice,
+            category: newCat
+          });
+          persistCache();
+          showToast('Ürün Drive üzerinde güncellendi', false);
+        } catch (err) {
+          showToast(err.message, false);
+        }
+      }
+
+      async function handleDeleteItem() {
+        const item = state.items.find((it) => it.id === state.editingItemId);
+        if (!item) return;
+
+        const delBtn = document.getElementById('edit-modal-delete-btn');
+        if (state.confirmDeleteItemId !== item.id) {
+          state.confirmDeleteItemId = item.id;
+          if (delBtn) {
+            delBtn.textContent = '⚠️ Emin misiniz? Silmek için tekrar dokunun';
+            delBtn.classList.add('btn-danger-solid');
+          }
+          return;
+        }
+
+        closeModal('edit-modal');
+        state.items = state.items.filter((it) => it.id !== item.id);
+        renderApp(true);
+
+        if (!state.apiUrl || !state.apiSecret) {
+          showToast('"' + item.name + '" silindi', false);
+          return;
+        }
+
+        try {
+          await api('delete_item', { id: item.id, row: item.row });
+          persistCache();
+          showToast('"' + item.name + '" Drive listesinden silindi', false);
+        } catch (err) {
+          showToast(err.message, false);
+        }
+      }
+
+      async function handleResetChecked() {
+        state.items.forEach((it) => { it.checked = false; });
+        renderApp(true);
+
+        if (!state.apiUrl || !state.apiSecret) {
+          showToast('Sepetteki tüm işaretler sıfırlandı', false);
+          return;
+        }
+
+        try {
+          await api('reset_checked', {});
+          persistCache();
+          showToast('Alışveriş tamamlandı, liste sıfırlandı', false);
+        } catch (err) {
+          showToast(err.message, false);
+        }
       }
 
       async function handleSaveSettings() {
@@ -2096,7 +2367,7 @@
         const secVal = secInp ? secInp.value.trim() : '';
 
         if (!urlVal || !urlVal.startsWith('https://script.google.com/')) {
-          showToast('Geçerli bir Apps Script URL girin.', false);
+          showToast('Geçerli bir Apps Script /exec URL girin.', false);
           return;
         }
         if (!secVal) {
@@ -2118,314 +2389,126 @@
         state.isLive = false;
         state.syncStatus = 'Örnek Mod';
         state.items = DEMO_ITEMS.slice();
+        state.categories = DEFAULT_CATEGORIES.slice();
         removeStorage(STORAGE_KEYS.URL);
         removeStorage(STORAGE_KEYS.SECRET);
         removeStorage(STORAGE_KEYS.CACHE);
         closeModal('settings-modal');
-        renderApp();
-        showToast('Bağlantı bilgileri temizlendi.', false);
-      }
-
-      async function handleToggleItem(itemId) {
-        const item = state.items.find((i) => i.id === itemId);
-        if (!item) return;
-
-        const nextChecked = !item.checked;
-        item.checked = nextChecked;
-        state.lastToggledItem = { id: item.id, prevChecked: !nextChecked };
-        saveCache();
         renderApp(true);
-        showToast(nextChecked ? ('✓ ' + item.name + ' sepete eklendi') : (item.name + ' listeye geri alındı'), true);
-
-        if (!state.apiUrl || !state.apiSecret) return;
-
-        try {
-          await api('toggle_item', { id: item.id, row: item.row, checked: nextChecked });
-        } catch (err) {
-          item.checked = !nextChecked;
-          renderApp(true);
-          showToast('Sunucu hatası: ' + err.message, false);
-        }
+        showToast('Bağlantı sıfırlandı (Örnek Mod)', false);
       }
 
-      async function handleStepQuantity(itemId, delta) {
-        const item = state.items.find((i) => i.id === itemId);
-        if (!item) return;
-
-        const parts = parseQuantityParts(item.quantity);
-        const step = parts.unit.toLowerCase().startsWith('gr') ? 100 : 1;
-        const nextNum = Math.max(step === 100 ? 100 : 1, parts.num + (delta * step));
-        const nextQty = nextNum + ' ' + parts.unit;
-
-        if (nextQty === item.quantity) return;
-
-        // Birim fiyat varsa orantılı güncelle
-        let nextPrice = Number(item.price) || 0;
-        if (nextPrice > 0 && parts.num > 0) {
-          const unitPrice = nextPrice / parts.num;
-          nextPrice = Math.round(unitPrice * nextNum * 100) / 100;
-        }
-
-        const prevQty = item.quantity;
-        const prevPrice = item.price;
-        item.quantity = nextQty;
-        item.price = nextPrice;
-        saveCache();
-        renderApp(true);
-
-        if (!state.apiUrl || !state.apiSecret) return;
-
-        try {
-          await api('update_item', {
-            id: item.id,
-            row: item.row,
-            quantity: nextQty,
-            price: nextPrice
-          });
-        } catch (err) {
-          item.quantity = prevQty;
-          item.price = prevPrice;
-          renderApp(true);
-          showToast('Miktar güncellenemedi: ' + err.message, false);
-        }
-      }
-
-      async function handleSubmitNewItem() {
+      function openAddModalWithCategory(catName) {
         const nameInp = document.getElementById('add-name');
         const qtyInp = document.getElementById('add-qty');
         const priceInp = document.getElementById('add-price');
-
-        const name = nameInp ? nameInp.value.trim() : '';
-        const quantity = qtyInp ? qtyInp.value.trim() || '1 Adet' : '1 Adet';
-        const price = priceInp ? (parseFloat(priceInp.value) || 0) : 0;
-        const category = state.selectedAddCategory || 'Genel Market';
-
-        if (!name) {
-          showToast('Lütfen ürün adı yazın.', false);
-          if (nameInp) nameInp.focus();
-          return;
-        }
-
-        if (nameInp) {
-          nameInp.value = '';
-          nameInp.focus();
-        }
+        if (nameInp) nameInp.value = '';
+        if (qtyInp) qtyInp.value = '1 Adet';
         if (priceInp) priceInp.value = '';
-
-        const tempId = 'temp-' + Date.now();
-        const newItem = {
-          id: tempId,
-          category: category,
-          name: name,
-          quantity: quantity,
-          price: price,
-          checked: false,
-          note: ''
-        };
-        state.items.unshift(newItem);
-        saveCache();
-        renderApp();
-        showToast('+ ' + name + ' listeye eklendi', false);
-
-        if (!state.apiUrl || !state.apiSecret) return;
-
-        try {
-          const res = await api('add_item', {
-            name: name,
-            category: category,
-            quantity: quantity,
-            price: price
-          });
-          if (res && res.id) {
-            newItem.id = res.id;
-            newItem.row = res.row;
-            saveCache();
-          }
-        } catch (err) {
-          showToast('Kayıt hatası: ' + err.message, false);
-        }
-      }
-
-      async function handleSaveEditedItem() {
-        const item = state.items.find((i) => i.id === state.editingItemId);
-        if (!item) return;
-
-        const nameVal = document.getElementById('edit-name').value.trim();
-        const qtyVal = document.getElementById('edit-qty').value.trim() || '1 Adet';
-        const priceVal = parseFloat(document.getElementById('edit-price').value) || 0;
-        const catVal = state.selectedEditCategory || item.category;
-
-        if (!nameVal) {
-          showToast('Ürün adı boş olamaz.', false);
-          return;
-        }
-
-        item.name = nameVal;
-        item.quantity = qtyVal;
-        item.price = priceVal;
-        item.category = catVal;
-        closeModal('edit-modal');
-        saveCache();
-        renderApp();
-        showToast('Ürün güncellendi', false);
-
-        if (!state.apiUrl || !state.apiSecret) return;
-
-        try {
-          await api('update_item', {
-            id: item.id,
-            row: item.row,
-            name: nameVal,
-            quantity: qtyVal,
-            price: priceVal,
-            category: catVal
-          });
-        } catch (err) {
-          showToast('Güncelleme hatası: ' + err.message, false);
-        }
-      }
-
-      async function handleDeleteItem() {
-        const item = state.items.find((i) => i.id === state.editingItemId);
-        if (!item) return;
-
-        const delBtn = document.getElementById('edit-modal-delete-btn');
-        if (state.confirmDeleteId !== item.id) {
-          state.confirmDeleteId = item.id;
-          if (delBtn) {
-            delBtn.textContent = '⚠️ Emin misiniz? Silmek için tekrar dokunun';
-            delBtn.classList.add('btn-danger-solid');
-          }
-          return;
-        }
-
-        closeModal('edit-modal');
-        state.items = state.items.filter((i) => i.id !== item.id);
-        saveCache();
-        renderApp();
-        showToast('"' + item.name + '" listeden silindi', false);
-
-        if (!state.apiUrl || !state.apiSecret) return;
-
-        try {
-          await api('delete_item', { id: item.id, row: item.row });
-          await syncSnapshot(true);
-        } catch (err) {
-          showToast('Silme hatası: ' + err.message, false);
-        }
-      }
-
-      async function handleResetChecked() {
-        state.items.forEach((i) => { i.checked = false; });
-        saveCache();
-        renderApp();
-        showToast('Tüm işaretler sıfırlandı, yeni listeye hazır!', false);
-
-        if (!state.apiUrl || !state.apiSecret) return;
-
-        try {
-          await api('reset_checked', {});
-        } catch (err) {
-          showToast('Sıfırlama hatası: ' + err.message, false);
-        }
+        state.mfResults = [];
+        state.mfSearching = false;
+        renderMfResults();
+        if (catName) state.selectedAddCategory = catName;
+        renderCategoryGrid('add-category-grid', state.selectedAddCategory, 'pick-add-category');
+        openModal('add-modal');
+        if (nameInp) requestAnimationFrame(() => nameInp.focus());
       }
 
       document.addEventListener('click', (event) => {
         const target = event.target.closest('[data-action]');
         if (!target) return;
+
         const action = target.dataset.action;
 
         if (action === 'switch-tab') {
           state.activeTab = target.dataset.tab || 'liste';
           saveStorage(STORAGE_KEYS.TAB, state.activeTab);
-          renderApp();
+          renderApp(false);
           window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-        } else if (action === 'go-sepet') {
-          state.activeTab = 'sepet';
-          saveStorage(STORAGE_KEYS.TAB, 'sepet');
-          renderApp();
-          window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-        } else if (action === 'set-filter') {
-          state.filterMode = target.dataset.filter || 'ALL';
-          saveStorage(STORAGE_KEYS.FILTER, state.filterMode);
-          renderApp(true);
-        } else if (action === 'pick-aisle-pill') {
-          state.selectedAislePill = target.dataset.aisle || 'ALL';
+        } else if (action === 'toggle-hero-cart') {
+          state.heroCartOpen = !state.heroCartOpen;
           renderApp(true);
         } else if (action === 'toggle-aisle') {
           const aisle = target.dataset.aisle;
-          state.expandedAisles[aisle] = !state.expandedAisles[aisle];
-          renderApp(true);
-        } else if (action === 'toggle-hero-cart') {
-          state.isHeroCartOpen = !state.isHeroCartOpen;
+          state.expandedAisles[aisle] = !(state.expandedAisles[aisle] === true);
           renderApp(true);
         } else if (action === 'toggle-item') {
           handleToggleItem(target.dataset.itemId);
         } else if (action === 'step-qty') {
-          handleStepQuantity(target.dataset.itemId, Number(target.dataset.delta) || 1);
-        } else if (action === 'undo-last') {
-          if (state.lastToggledItem) {
-            const id = state.lastToggledItem.id;
-            state.lastToggledItem = null;
-            document.getElementById('toast-box').classList.add('hidden');
-            handleToggleItem(id);
-          }
-        } else if (action === 'sync-now') {
-          syncSnapshot(false);
-        } else if (action === 'open-settings') {
-          document.getElementById('settings-url').value = state.apiUrl;
-          document.getElementById('settings-secret').value = state.apiSecret;
-          openModal('settings-modal');
-        } else if (action === 'save-settings') {
-          handleSaveSettings();
-        } else if (action === 'forget-settings') {
-          handleForgetSettings();
+          handleStepQty(target.dataset.itemId, Number(target.dataset.delta) || 0);
         } else if (action === 'open-add-modal') {
-          const cats = getAllCategories();
-          if (state.selectedAislePill !== 'ALL' && cats.includes(state.selectedAislePill)) {
-            state.selectedAddCategory = state.selectedAislePill;
-          } else if (!cats.includes(state.selectedAddCategory)) {
-            state.selectedAddCategory = cats[0];
-          }
-          renderCategoryGrid('add-category-grid', state.selectedAddCategory, 'pick-add-cat');
-          openModal('add-modal');
-          const nameInp = document.getElementById('add-name');
-          if (nameInp) requestAnimationFrame(() => nameInp.focus());
+          openAddModalWithCategory(state.selectedAddCategory);
+        } else if (action === 'open-add-for-cat') {
+          openAddModalWithCategory(target.dataset.category);
         } else if (action === 'pick-qty') {
           const qtyInp = document.getElementById('add-qty');
           if (qtyInp) qtyInp.value = target.dataset.val || '1 Adet';
-        } else if (action === 'pick-add-cat') {
+        } else if (action === 'pick-add-category') {
           state.selectedAddCategory = target.dataset.category;
-          renderCategoryGrid('add-category-grid', state.selectedAddCategory, 'pick-add-cat');
+          renderCategoryGrid('add-category-grid', state.selectedAddCategory, 'pick-add-category');
+        } else if (action === 'search-mf-now') {
+          runMarketFiyatiSearch();
+        } else if (action === 'pick-mf-item') {
+          const idx = Number(target.dataset.mfIndex);
+          const picked = state.mfResults[idx];
+          if (picked) {
+            const nameInp = document.getElementById('add-name');
+            const qtyInp = document.getElementById('add-qty');
+            const priceInp = document.getElementById('add-price');
+            if (nameInp) nameInp.value = picked.title;
+            if (qtyInp && picked.weight) qtyInp.value = picked.weight;
+            if (priceInp && picked.minPrice > 0) priceInp.value = String(picked.minPrice);
+            showToast(picked.cheapestMarket + ' fiyatı seçildi: ' + formatTL(picked.minPrice, true), false);
+          }
         } else if (action === 'submit-item') {
           handleSubmitNewItem();
         } else if (action === 'open-edit-item') {
-          const item = state.items.find((i) => i.id === target.dataset.itemId);
+          const item = state.items.find((it) => it.id === target.dataset.itemId);
           if (!item) return;
           state.editingItemId = item.id;
           state.selectedEditCategory = item.category;
-          state.confirmDeleteId = null;
+          state.confirmDeleteItemId = null;
           document.getElementById('edit-modal-title').textContent = item.name;
           document.getElementById('edit-name').value = item.name;
           document.getElementById('edit-qty').value = item.quantity;
           document.getElementById('edit-price').value = item.price || '';
           const delBtn = document.getElementById('edit-modal-delete-btn');
-          delBtn.textContent = '🗑️ Ürünü Listeden Sil';
-          delBtn.classList.remove('btn-danger-solid');
-          renderCategoryGrid('edit-category-grid', state.selectedEditCategory, 'pick-edit-cat');
+          if (delBtn) {
+            delBtn.textContent = '🗑️ Ürünü Listeden Sil';
+            delBtn.classList.remove('btn-danger-solid');
+          }
+          renderCategoryGrid('edit-category-grid', state.selectedEditCategory, 'pick-edit-category');
           openModal('edit-modal');
-        } else if (action === 'pick-edit-cat') {
+        } else if (action === 'pick-edit-category') {
           state.selectedEditCategory = target.dataset.category;
-          renderCategoryGrid('edit-category-grid', state.selectedEditCategory, 'pick-edit-cat');
+          renderCategoryGrid('edit-category-grid', state.selectedEditCategory, 'pick-edit-category');
         } else if (action === 'save-edited-item') {
           handleSaveEditedItem();
         } else if (action === 'request-delete-item') {
           handleDeleteItem();
+        } else if (action === 'compare-basket-now') {
+          handleCompareBasket();
         } else if (action === 'reset-checked') {
           handleResetChecked();
-        } else if (action === 'set-kiler-cat') {
-          state.kilerCategoryFilter = target.dataset.category || 'ALL';
-          renderApp();
+        } else if (action === 'undo-last') {
+          if (state.lastActionUndo && state.lastActionUndo.type === 'toggle') {
+            const u = state.lastActionUndo;
+            state.lastActionUndo = null;
+            document.getElementById('toast-box').classList.add('hidden');
+            handleToggleItem(u.id);
+          }
+        } else if (action === 'sync-now') {
+          syncSnapshot(false);
+        } else if (action === 'open-settings') {
+          const urlInp = document.getElementById('settings-url');
+          const secInp = document.getElementById('settings-secret');
+          if (urlInp) urlInp.value = state.apiUrl;
+          if (secInp) secInp.value = state.apiSecret;
+          openModal('settings-modal');
+        } else if (action === 'save-settings') {
+          handleSaveSettings();
+        } else if (action === 'forget-settings') {
+          handleForgetSettings();
         } else if (action === 'close-modal') {
           closeModal(target.dataset.modal);
         } else if (action === 'close-modal-backdrop') {
@@ -2434,67 +2517,55 @@
       });
 
       document.addEventListener('input', (event) => {
-        if (event.target && event.target.dataset && event.target.dataset.action === 'search-kiler') {
-          state.searchQuery = event.target.value;
-          renderApp();
+        const target = event.target;
+        if (!target) return;
+        if (target.dataset && target.dataset.action === 'search-items') {
+          state.searchQuery = target.value;
+          renderApp(true);
+        } else if (target.id === 'add-name') {
+          clearTimeout(window.__mfDebounce);
+          window.__mfDebounce = setTimeout(() => {
+            runMarketFiyatiSearch();
+          }, 550);
         }
       });
 
+      function registerDynamicPwa() {
+        try {
+          const svgIcon = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%2316A34A'/><circle cx='212' cy='404' r='26' fill='%23FFFFFF'/><circle cx='356' cy='404' r='26' fill='%23FFFFFF'/><path d='M104 128h46l36 196h184l34-140H168' fill='none' stroke='%23FFFFFF' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'/></svg>";
+          const iconDataUri = 'data:image/svg+xml;utf8,' + svgIcon;
+          const appleLink = document.getElementById('pwa-apple-icon');
+          if (appleLink) appleLink.href = iconDataUri;
+
+          const manifestObj = {
+            name: 'Market Alışveriş Listesi',
+            short_name: 'Market Listesi',
+            start_url: location.href,
+            display: 'standalone',
+            background_color: '#F4F7F5',
+            theme_color: '#16A34A',
+            icons: [
+              { src: iconDataUri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+              { src: iconDataUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+            ]
+          };
+          const manifestLink = document.getElementById('pwa-manifest');
+          if (manifestLink) {
+            manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+          }
+
+          if ('serviceWorker' in navigator) {
+            const swCode = "self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{});";
+            const swUrl = 'data:application/javascript;charset=utf-8,' + encodeURIComponent(swCode);
+            navigator.serviceWorker.register(swUrl).catch(() => {});
+          }
+        } catch (_) {}
+      }
+
       window.addEventListener('DOMContentLoaded', () => {
-        // Android Chrome & iOS Safari için tam PWA kurulum desteği (Inline Manifest + Service Worker)
-        (function setupPWA() {
-          try {
-            const svgIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
-              '<rect width="512" height="512" rx="112" fill="#16A34A"/>' +
-              '<text x="50%" y="54%" font-size="260" text-anchor="middle" dominant-baseline="middle">🛒</text>' +
-              '</svg>';
-            const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-
-            const appleLink = document.getElementById('pwa-apple-icon');
-            if (appleLink) appleLink.href = iconUrl;
-
-            const manifestObj = {
-              name: 'Market Alışveriş Listesi',
-              short_name: 'Market Listesi',
-              description: 'Google Drive Canlı Market Alışveriş Listesi Kokpiti',
-              start_url: location.href,
-              scope: location.origin + location.pathname.replace(/[^/]*$/, ''),
-              display: 'standalone',
-              orientation: 'portrait',
-              background_color: '#F4F7F5',
-              theme_color: '#16A34A',
-              icons: [
-                { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-                { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-              ]
-            };
-
-            const manifestLink = document.getElementById('pwa-manifest');
-            if (manifestLink) {
-              manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
-            }
-
-            if ('serviceWorker' in navigator && location.protocol === 'https:') {
-              const swCode = "self.addEventListener('install',e=>self.skipWaiting());" +
-                "self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));" +
-                "self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>new Response('Offline')));});";
-              const swUrl = 'data:application/javascript;charset=utf-8,' + encodeURIComponent(swCode);
-              navigator.serviceWorker.register(swUrl).catch(() => {});
-            }
-          } catch (_) {}
-        })();
-
-        const nameInp = document.getElementById('add-name');
-        if (nameInp) {
-          nameInp.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              handleSubmitNewItem();
-            }
-          });
-        }
-        loadCacheOnBoot();
-        renderApp();
+        registerDynamicPwa();
+        hydrateFromCache();
+        renderApp(false);
         if (state.apiUrl && state.apiSecret) {
           syncSnapshot(true);
         }
