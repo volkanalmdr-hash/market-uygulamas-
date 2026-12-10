@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0284C7" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Market Listesi" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
+  <link rel="stylesheet" href="./style.css" />
+  <title>Market Listesi — v3.4</title>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="topbar-slot"></div>
+    <main id="main-content" class="main-content"></main>
+
+    <nav class="bottom-nav" aria-label="Alt Menü">
+      <div class="bottom-nav-grid">
+        <button id="nav-liste" type="button" data-action="switch-tab" data-tab="liste" class="nav-btn active">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span>Liste</span>
+        </button>
+
+        <button id="nav-sepet" type="button" data-action="switch-tab" data-tab="sepet" class="nav-btn">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span>Sepet</span>
+        </button>
+
+        <button id="nav-ozet" type="button" data-action="switch-tab" data-tab="ozet" class="nav-btn">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Özet</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="toast-box" class="toast-box hidden" role="status">
+    <span id="toast-text" class="truncate">İşlem tamamlandı</span>
+    <button id="toast-undo-btn" type="button" data-action="undo-last" class="toast-undo-btn hidden">Geri Al</button>
+  </div>
+
+  <div id="settings-modal" class="modal-backdrop hidden" data-action="close-modal-backdrop" data-modal="settings-modal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Google Drive E-Tablo Bağlantısı</h3>
+          <p class="modal-sub">Apps Script Web App URL ve güvenlik anahtarını girin</p>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="settings-modal" class="icon-close-btn" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-form">
+        <div class="form-group">
+          <label class="form-label" for="settings-url">Web App URL (/exec)</label>
+          <input id="settings-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="settings-secret">Güvenlik Anahtarı (WEBHOOK_SECRET)</label>
+          <input id="settings-secret" type="password" placeholder="Şifrenizi girin" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="settings-persist">Anahtar Saklama Tercihi</label>
+          <select id="settings-persist" class="form-input">
+            <option value="session">Sadece Bu Oturumda Tut</option>
+            <option value="local">Bu Cihazda Hatırla</option>
+          </select>
+        </div>
+        <button type="button" data-action="save-settings" class="btn-primary">Bağlan ve Senkronize Et</button>
+        <button type="button" data-action="forget-settings" class="btn-danger-outline">Bağlantıyı Sıfırla (Örnek Moda Dön)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="add-modal" class="modal-backdrop hidden" data-action="close-modal-backdrop" data-modal="add-modal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Detaylı Ürün Ekle</h3>
+          <p class="modal-sub">Reyon ve not belirleyin</p>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="add-modal" class="icon-close-btn" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-form">
+        <div class="form-group">
+          <label class="form-label" for="add-name">Ürün Adı</label>
+          <input id="add-name" type="text" maxlength="100" autocomplete="off" placeholder="Örn: Tam Yağlı Süt, Domates..." class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="add-note">Not (Opsiyonel)</label>
+          <input id="add-note" type="text" placeholder="Örn: Marka veya not..." class="form-input" />
+        </div>
+        <div class="form-group">
+          <span class="form-label">Reyon / Kategori</span>
+          <div id="add-category-grid" class="cat-select-grid"></div>
+        </div>
+        <button type="button" data-action="submit-item" class="btn-primary">Listeye Ekle</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="edit-modal" class="modal-backdrop hidden" data-action="close-modal-backdrop" data-modal="edit-modal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div class="min-w-0">
+          <h3 id="edit-modal-title" class="modal-title truncate">Ürünü Düzenle</h3>
+          <p class="modal-sub">Ürün adı, not veya reyonu güncelleyin</p>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="edit-modal" class="icon-close-btn" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-form">
+        <div class="form-group">
+          <label class="form-label" for="edit-name">Ürün Adı</label>
+          <input id="edit-name" type="text" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-note">Not</label>
+          <input id="edit-note" type="text" placeholder="Opsiyonel not..." class="form-input" />
+        </div>
+        <div class="form-group">
+          <span class="form-label">Reyon</span>
+          <div id="edit-category-grid" class="cat-select-grid"></div>
+        </div>
+        <button type="button" data-action="save-edited-item" class="btn-dark">Değişiklikleri Kaydet</button>
+        <div class="divider-top">
+          <button id="edit-modal-delete-btn" type="button" data-action="request-delete-item" class="btn-danger-soft">
+            Ürünü Listeden Sil
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
